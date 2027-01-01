@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -6,49 +7,293 @@
 <meta name="theme-color" content="#080706">
 <meta name="description" content="Portofolio Muhammad Rizieq — Mahasiswa dan Pengajar.">
 <title>Muhammad Rizieq — Islamic Royal Portfolio</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#080706;--panel:rgba(20,16,11,.82);--gold:#d9ad57;--gold2:#f6df9d;--cream:#f5ead2;--muted:#b7aa91;--line:rgba(220,177,91,.27);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',Arial,sans-serif}
+:root{
+  --bg:#080706;
+  --panel:rgba(20,16,11,.82);
+  --gold:#d9ad57;
+  --gold2:#f6df9d;
+  --cream:#f5ead2;
+  --muted:#b7aa91;
+  --line:rgba(220,177,91,.27);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+}
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);overflow-x:hidden}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:85px;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--cream);
+  font-family:var(--sans);
+  overflow-x:hidden;
+}
+
 a{color:inherit;text-decoration:none}
 button{font:inherit}
-.bg-mosque{position:fixed;top:0;left:0;right:0;height:100vh;z-index:-3;background:linear-gradient(180deg,rgba(5,5,5,.52),rgba(8,7,6,.82) 54%,#080706 100%),url('assets/masjid-cinematic.webp') center 28%/cover no-repeat;opacity:.48;pointer-events:none}
-.bg-mosque:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,transparent 0,rgba(0,0,0,.28) 56%,#080706 100%)}
+
+.bg-mosque{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:100vh;
+  z-index:-3;
+  background:
+    linear-gradient(180deg,rgba(5,5,5,.52),rgba(8,7,6,.82) 54%,#080706 100%),
+    url('assets/masjid-cinematic.webp') center 28%/cover no-repeat;
+  opacity:.48;
+  pointer-events:none;
+}
+
+.bg-mosque:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at 50% 38%,transparent 0,rgba(0,0,0,.28) 56%,#080706 100%);
+}
+
 .grain{display:none}
-.topline{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#98702e,#ffe9a7);z-index:30;box-shadow:0 0 12px #e8bd68}
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:15px 5vw;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#080706e8,transparent);backdrop-filter:blur(8px)}
-.brand{font:600 27px var(--serif);letter-spacing:2px;color:var(--gold2)}
-.brand small{display:block;font:9px var(--sans);letter-spacing:3px;color:var(--muted)}
-.navlinks{display:flex;gap:22px;font-size:11px;letter-spacing:1px;color:#e5d7bd}
+
+.topline{
+  position:fixed;
+  top:0;
+  left:0;
+  height:2px;
+  width:0;
+  background:linear-gradient(90deg,#98702e,#ffe9a7);
+  z-index:30;
+  box-shadow:0 0 12px #e8bd68;
+}
+
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  z-index:20;
+  padding:15px 5vw;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(#080706e8,transparent);
+  backdrop-filter:blur(8px);
+}
+
+.brand{
+  font:600 27px var(--serif);
+  letter-spacing:2px;
+  color:var(--gold2);
+}
+
+.brand small{
+  display:block;
+  font:9px var(--sans);
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.navlinks{
+  display:flex;
+  gap:22px;
+  font-size:11px;
+  letter-spacing:1px;
+  color:#e5d7bd;
+}
+
 .navlinks a{transition:color .3s,text-shadow .3s}
-.navlinks a:hover{color:var(--gold2);text-shadow:0 0 14px #e5b85b}
-.navbtn{display:none;background:#17120c;color:var(--gold2);border:1px solid var(--line);padding:8px 12px;border-radius:8px}
-.music{position:fixed;right:17px;bottom:18px;z-index:25;display:inline-flex;align-items:center;gap:10px;border:1px solid #b88d45;background:rgba(15,12,8,.9);color:var(--gold2);border-radius:32px;padding:8px 14px 8px 9px;box-shadow:0 0 22px #d5a64a26;cursor:pointer;font-size:11px;letter-spacing:1px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.music .record{position:relative;display:inline-grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1px solid #d7b66f;background:repeating-radial-gradient(circle,#17130d 0 2px,#4c391d 2.5px 3px,#17130d 3.5px 5px);box-shadow:0 0 10px #d5a64a33}
-.music .record:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle,#f4d68e 0 25%,#8e682e 30% 100%);border:1px solid #e4c47c}
-.music .record-hole{position:absolute;width:3px;height:3px;border-radius:50%;background:#160f08;z-index:1}
+
+.navlinks a:hover{
+  color:var(--gold2);
+  text-shadow:0 0 14px #e5b85b;
+}
+
+.navbtn{
+  display:none;
+  background:#17120c;
+  color:var(--gold2);
+  border:1px solid var(--line);
+  padding:8px 12px;
+  border-radius:8px;
+}
+
+.music{
+  position:fixed;
+  right:17px;
+  bottom:18px;
+  z-index:25;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid #b88d45;
+  background:rgba(15,12,8,.9);
+  color:var(--gold2);
+  border-radius:32px;
+  padding:8px 14px 8px 9px;
+  box-shadow:0 0 22px #d5a64a26;
+  cursor:pointer;
+  font-size:11px;
+  letter-spacing:1px;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.music .record{
+  position:relative;
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  border:1px solid #d7b66f;
+  background:repeating-radial-gradient(circle,#17130d 0 2px,#4c391d 2.5px 3px,#17130d 3.5px 5px);
+  box-shadow:0 0 10px #d5a64a33;
+}
+
+.music .record:before{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:radial-gradient(circle,#f4d68e 0 25%,#8e682e 30% 100%);
+  border:1px solid #e4c47c;
+}
+
+.music .record-hole{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#160f08;
+  z-index:1;
+}
+
 .music.playing .record{animation:recordSpin 3.2s linear infinite}
 .music.playing{box-shadow:0 0 24px #d5a64a55}
-@keyframes recordSpin{to{transform:rotate(360deg)}}
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:130px 22px 85px;position:relative;isolation:isolate}
-.hero:before{content:"";position:absolute;width:min(700px,90vw);height:min(700px,90vw);border:1px solid #d7ad5b26;border-radius:50%;box-shadow:0 0 90px #d7ad5b0c,inset 0 0 70px #d7ad5b0b;z-index:-1}
-.hero-inner{max-width:820px}
-.eyebrow{color:var(--gold2);font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:20px}
-.hero-photo{width:138px;height:138px;object-fit:cover;border-radius:50%;padding:5px;border:1px solid #e2bb6b;box-shadow:0 0 0 8px #d9ad5710,0 0 45px #d9ad5740;margin-bottom:22px}
-.hero h1{font:700 clamp(48px,10vw,94px)/.9 var(--serif);letter-spacing:1px;margin:0;color:#f8e7bd;text-shadow:0 0 28px #d4a34d55;position:relative;display:inline-block}
-.role{font:700 italic 24px var(--serif);color:var(--gold);margin:16px 0}
-.hero p{max-width:620px;margin:16px auto;color:#e1d3bb;font-size:14px;font-weight:600;line-height:2}
-.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin:22px auto}
-.ornament:before,.ornament:after{content:"";width:65px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
-.ornament:after{transform:rotate(180deg)}
-.cta{display:inline-flex;gap:10px;align-items:center;border:1px solid #b58a45;padding:12px 22px;color:#f4d998;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(120deg,#21180d,#0c0a08);transition:box-shadow .3s,background .3s}
-.cta:hover{box-shadow:0 0 24px #d6a54c44;background:#2a1d0b}
 
-/* Dua lampion kecil yang tergantung di sisi atas, diam tanpa bergoyang. */
+@keyframes recordSpin{
+  to{transform:rotate(360deg)}
+}
+
+.hero{
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:130px 22px 85px;
+  position:relative;
+  isolation:isolate;
+}
+
+.hero:before{
+  content:"";
+  position:absolute;
+  width:min(700px,90vw);
+  height:min(700px,90vw);
+  border:1px solid #d7ad5b26;
+  border-radius:50%;
+  box-shadow:0 0 90px #d7ad5b0c,inset 0 0 70px #d7ad5b0b;
+  z-index:-1;
+}
+
+.hero-inner{max-width:820px}
+
+.eyebrow{
+  color:var(--gold2);
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.hero-photo{
+  width:138px;
+  height:138px;
+  object-fit:cover;
+  border-radius:50%;
+  padding:5px;
+  border:1px solid #e2bb6b;
+  box-shadow:0 0 0 8px #d9ad5710,0 0 45px #d9ad5740;
+  margin-bottom:22px;
+}
+
+.hero h1{
+  font:700 clamp(48px,10vw,94px)/.9 var(--serif);
+  letter-spacing:1px;
+  margin:0;
+  color:#f8e7bd;
+  text-shadow:0 0 28px #d4a34d55;
+  position:relative;
+  display:inline-block;
+}
+
+.role{
+  font:700 italic 24px var(--serif);
+  color:var(--gold);
+  margin:16px 0;
+}
+
+.hero p{
+  max-width:620px;
+  margin:16px auto;
+  color:#e1d3bb;
+  font-size:14px;
+  font-weight:600;
+  line-height:2;
+}
+
+.ornament{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--gold);
+  margin:22px auto;
+}
+
+.ornament:before,.ornament:after{
+  content:"";
+  width:65px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.ornament:after{transform:rotate(180deg)}
+
+.cta{
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  border:1px solid #b58a45;
+  padding:12px 22px;
+  color:#f4d998;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  background:linear-gradient(120deg,#21180d,#0c0a08);
+  transition:box-shadow .3s,background .3s;
+}
+
+.cta:hover{
+  box-shadow:0 0 24px #d6a54c44;
+  background:#2a1d0b;
+}
+
+/* LAMPION: BERGOYANG LEMBUT TANPA MENGUBAH LAYOUT */
+
 .lantern{
   position:fixed;
   top:0;
@@ -56,11 +301,22 @@ button{font:inherit}
   pointer-events:none;
   color:#f4c96e;
   opacity:.9;
-  transform:none;
-  animation:none;
+  transform-origin:top center;
+  animation:lanternSway 7s ease-in-out infinite;
 }
+
 .lantern.left{left:6vw}
-.lantern.right{right:6vw}
+
+.lantern.right{
+  right:6vw;
+  animation-delay:-3.5s;
+}
+
+@keyframes lanternSway{
+  0%,100%{transform:rotate(-2deg)}
+  50%{transform:rotate(2deg)}
+}
+
 .lantern::before{
   content:"";
   position:absolute;
@@ -71,6 +327,7 @@ button{font:inherit}
   background:linear-gradient(#d9b66d,#f4d99b);
   box-shadow:0 0 5px #f4c96e88;
 }
+
 .lantern svg{
   display:block;
   width:58px;
@@ -79,6 +336,7 @@ button{font:inherit}
   overflow:visible;
   filter:drop-shadow(0 0 12px #f4c96e99);
 }
+
 .lantern-flame{
   fill:#ffe6a0;
   stroke:#fff0bd;
@@ -88,57 +346,286 @@ button{font:inherit}
   animation:flameFlicker 1.15s ease-in-out infinite alternate;
   filter:drop-shadow(0 0 4px #ffd36a) drop-shadow(0 0 8px #f3a72d);
 }
+
 .lantern.right .lantern-flame{animation-delay:-.55s}
+
 @keyframes flameFlicker{
   0%{opacity:.62;transform:scale(.78)}
   45%{opacity:1;transform:scale(1.08)}
   100%{opacity:.78;transform:scale(.9)}
 }
-.firefly{position:fixed;z-index:4;width:4px;height:4px;border-radius:50%;pointer-events:none;background:#ffe7a0;box-shadow:0 0 6px 2px #f5d477,0 0 15px 4px #d9a94d88;opacity:0;animation:fireflyFlight var(--fly-time,12s) ease-in-out var(--fly-delay,0s) infinite}
+
+/* KUNANG-KUNANG */
+
+.firefly{
+  position:fixed;
+  z-index:4;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  pointer-events:none;
+  background:#ffe7a0;
+  box-shadow:0 0 6px 2px #f5d477,0 0 15px 4px #d9a94d88;
+  opacity:0;
+  animation:fireflyFlight var(--fly-time,12s) ease-in-out var(--fly-delay,0s) infinite;
+}
+
 @keyframes fireflyFlight{
   0%,100%{opacity:0;transform:translate3d(0,0,0) scale(.65)}
   18%,35%{opacity:.85}
   52%{opacity:.25}
   72%{opacity:.95}
-  85%{opacity:.4;transform:translate3d(var(--fly-x,35px),var(--fly-y,-50px),0) scale(1.15)}
+  85%{
+    opacity:.4;
+    transform:translate3d(var(--fly-x,35px),var(--fly-y,-50px),0) scale(1.15);
+  }
 }
-.section{padding:95px 7vw;position:relative}
-.section:nth-of-type(even){background:linear-gradient(90deg,transparent,#1a130b4a,transparent)}
-.wrap{max-width:1050px;margin:auto}
-.kicker{text-align:center;color:#e0bd76;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;margin-bottom:9px;position:relative}
-.section-title{position:relative;display:table;margin:0 auto 15px;font:700 clamp(38px,6vw,57px)/1 var(--serif);color:#f4dfad;text-align:center;text-shadow:0 0 22px #d6a64b3b;overflow:hidden}
-.subtitle{text-align:center;color:#dfd0b5;font-size:14px;font-weight:600;line-height:2;max-width:700px;margin:0 auto 40px;text-shadow:0 0 12px #d6a64b18}
-.goldline{height:1px;width:100px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#d8ae5e,transparent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{background:linear-gradient(145deg,rgba(35,26,16,.88),rgba(12,10,8,.86));border:1px solid var(--line);padding:25px;border-radius:4px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
-.card:before{content:none}
-.card:hover{\1}
-.card h3{font:700 27px var(--serif);color:#f5dfa9;margin:0 0 12px;text-shadow:0 0 16px #d6a64b35}
-.card p,.card li{font-size:13px;font-weight:600;line-height:2;color:#e0d2bb}
-.card ul{padding-left:18px;margin-bottom:0}
-.profile{display:block;max-width:850px;margin:0 auto;padding:30px 32px;background:linear-gradient(145deg,rgba(35,26,16,.72),rgba(12,10,8,.72));border:1px solid var(--line);box-shadow:0 0 35px #d5a64b12}
-.profile h3{font:700 40px var(--serif);color:var(--gold2);margin:0 0 16px;text-shadow:0 0 18px #d6a64b40}
-.profile p{font-size:14px;font-weight:600;line-height:2.1;color:#e0d2bb}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tag{font-size:10px;color:#e7cb8d;border:1px solid #b18a493d;padding:7px 11px;background:#1c150c}
-.quote{max-width:760px;margin:auto;text-align:center;padding:35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font:700 italic 30px/1.6 var(--serif);color:#f2d99f}
-.contact{text-align:center}
-.contact p{font-size:14px;font-weight:600;color:#e0d2bb;line-height:2}
-.gallery-group{padding-top:8px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-.gallery a{display:block;overflow:hidden;border:1px solid var(--line);background:#100d09;aspect-ratio:4/3;position:relative;touch-action:manipulation}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .35s,filter .35s}
-.gallery a:hover img{filter:brightness(1.08);transform:scale(1.025)}
-.gallery a:after{content:"✧";position:absolute;right:12px;bottom:8px;color:#f5d88e;text-shadow:0 0 12px #f4c96e;pointer-events:none}
-.timeline{border-left:1px solid #b58d4c;margin:10px 0 0 12px;padding-left:24px}
-.timeline .item{position:relative;padding:0 0 24px}
-.timeline .item:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#e6c174;box-shadow:0 0 12px #d9ad57;left:-29px;top:5px}
-.item h3{font:700 26px var(--serif);color:var(--gold2);margin:0}
-.item p{font-size:13px;font-weight:600;color:#dfd1b9;line-height:2;margin:7px 0}
-.footer{text-align:center;padding:35px 20px;color:#98886d;font-size:10px;letter-spacing:1px;border-top:1px solid #d4aa5424}
 
-/* Reveal: elemen baru tampil lembut ketika masuk viewport. */
-/* Teks dan konten muncul perlahan dengan fade-in, tanpa bergeser. */
+/* SECTION */
+
+.section{
+  padding:95px 7vw;
+  position:relative;
+}
+
+.section:nth-of-type(even){
+  background:linear-gradient(90deg,transparent,#1a130b4a,transparent);
+}
+
+.wrap{
+  max-width:1050px;
+  margin:auto;
+}
+
+.kicker{
+  text-align:center;
+  color:#e0bd76;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  margin-bottom:9px;
+  position:relative;
+}
+
+.section-title{
+  position:relative;
+  display:table;
+  margin:0 auto 15px;
+  font:700 clamp(38px,6vw,57px)/1 var(--serif);
+  color:#f4dfad;
+  text-align:center;
+  text-shadow:0 0 22px #d6a64b3b;
+  overflow:hidden;
+}
+
+.subtitle{
+  text-align:center;
+  color:#dfd0b5;
+  font-size:14px;
+  font-weight:600;
+  line-height:2;
+  max-width:700px;
+  margin:0 auto 40px;
+  text-shadow:0 0 12px #d6a64b18;
+}
+
+.goldline{
+  height:1px;
+  width:100px;
+  margin:20px auto 0;
+  background:linear-gradient(90deg,transparent,#d8ae5e,transparent);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.card{
+  background:linear-gradient(145deg,rgba(35,26,16,.88),rgba(12,10,8,.86));
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:4px;
+  position:relative;
+  overflow:hidden;
+  transition:transform .35s,border-color .35s,box-shadow .35s;
+}
+
+.card:hover{
+  border-color:rgba(220,177,91,.5);
+  box-shadow:0 0 20px #d5a64a18;
+}
+
+.card:before{content:none}
+
+.card h3{
+  font:700 27px var(--serif);
+  color:#f5dfa9;
+  margin:0 0 12px;
+  text-shadow:0 0 16px #d6a64b35;
+}
+
+.card p,.card li{
+  font-size:13px;
+  font-weight:600;
+  line-height:2;
+  color:#e0d2bb;
+}
+
+.card ul{
+  padding-left:18px;
+  margin-bottom:0;
+}
+
+.profile{
+  display:block;
+  max-width:850px;
+  margin:0 auto;
+  padding:30px 32px;
+  background:linear-gradient(145deg,rgba(35,26,16,.72),rgba(12,10,8,.72));
+  border:1px solid var(--line);
+  box-shadow:0 0 35px #d5a64b12;
+}
+
+.profile h3{
+  font:700 40px var(--serif);
+  color:var(--gold2);
+  margin:0 0 16px;
+  text-shadow:0 0 18px #d6a64b40;
+}
+
+.profile p{
+  font-size:14px;
+  font-weight:600;
+  line-height:2.1;
+  color:#e0d2bb;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:18px;
+}
+
+.tag{
+  font-size:10px;
+  color:#e7cb8d;
+  border:1px solid #b18a493d;
+  padding:7px 11px;
+  background:#1c150c;
+}
+
+.quote{
+  max-width:760px;
+  margin:auto;
+  text-align:center;
+  padding:35px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  font:700 italic 30px/1.6 var(--serif);
+  color:#f2d99f;
+}
+
+.contact{text-align:center}
+
+.contact p{
+  font-size:14px;
+  font-weight:600;
+  color:#e0d2bb;
+  line-height:2;
+}
+
+.gallery-group{padding-top:8px}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+
+.gallery a{
+  display:block;
+  overflow:hidden;
+  border:1px solid var(--line);
+  background:#100d09;
+  aspect-ratio:4/3;
+  position:relative;
+  touch-action:manipulation;
+}
+
+.gallery img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s,filter .35s;
+}
+
+.gallery a:hover img{
+  filter:brightness(1.08);
+  transform:scale(1.025);
+}
+
+.gallery a:after{
+  content:"✧";
+  position:absolute;
+  right:12px;
+  bottom:8px;
+  color:#f5d88e;
+  text-shadow:0 0 12px #f4c96e;
+  pointer-events:none;
+}
+
+.timeline{
+  border-left:1px solid #b58d4c;
+  margin:10px 0 0 12px;
+  padding-left:24px;
+}
+
+.timeline .item{
+  position:relative;
+  padding:0 0 24px;
+}
+
+.timeline .item:before{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#e6c174;
+  box-shadow:0 0 12px #d9ad57;
+  left:-29px;
+  top:5px;
+}
+
+.item h3{
+  font:700 26px var(--serif);
+  color:var(--gold2);
+  margin:0;
+}
+
+.item p{
+  font-size:13px;
+  font-weight:600;
+  color:#dfd1b9;
+  line-height:2;
+  margin:7px 0;
+}
+
+.footer{
+  text-align:center;
+  padding:35px 20px;
+  color:#98886d;
+  font-size:10px;
+  letter-spacing:1px;
+  border-top:1px solid #d4aa5424;
+}
+
+/* REVEAL: FADE-IN SAAT SCROLL */
+
 .reveal{
   opacity:0;
   transform:none;
@@ -146,18 +633,38 @@ button{font:inherit}
   transition:opacity 2.2s cubic-bezier(.22,.61,.36,1);
   will-change:opacity;
 }
+
 .reveal.show{
   opacity:1;
   transform:none;
   filter:none;
 }
-.toTop{position:fixed;right:20px;bottom:75px;z-index:24;width:38px;height:38px;border:1px solid var(--line);background:#161109;color:var(--gold2);border-radius:50%;display:none;cursor:pointer}
+
+.toTop{
+  position:fixed;
+  right:20px;
+  bottom:75px;
+  z-index:24;
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  background:#161109;
+  color:var(--gold2);
+  border-radius:50%;
+  display:none;
+  cursor:pointer;
+}
+
 .toTop.show{display:block}
+
+/* KILAUAN HANYA PADA TEKS JUDUL */
+
 .hero h1,.section-title{
   position:relative;
   isolation:isolate;
   overflow:hidden;
 }
+
 .hero h1:after,.section-title:after{
   content:"";
   position:absolute;
@@ -171,6 +678,7 @@ button{font:inherit}
   pointer-events:none;
   z-index:1;
 }
+
 .kicker{
   position:relative;
   display:table;
@@ -179,6 +687,7 @@ button{font:inherit}
   overflow:hidden;
   isolation:isolate;
 }
+
 .kicker:after{
   content:"";
   position:absolute;
@@ -192,12 +701,41 @@ button{font:inherit}
   pointer-events:none;
   z-index:1;
 }
-@keyframes titleShimmer{0%,62%{left:-45%;opacity:0}68%{opacity:.8}88%,100%{left:125%;opacity:0}}
+
+@keyframes titleShimmer{
+  0%,62%{left:-45%;opacity:0}
+  68%{opacity:.8}
+  88%,100%{left:125%;opacity:0}
+}
+
+/* RESPONSIVE */
+
 @media(max-width:700px){
-  .nav{padding:12px 18px;backdrop-filter:none}
-  .navlinks{display:none;position:absolute;top:58px;right:15px;left:15px;flex-direction:column;gap:0;padding:10px 16px;background:#100d09f5;border:1px solid var(--line)}
+  .nav{
+    padding:12px 18px;
+    backdrop-filter:none;
+  }
+
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:58px;
+    right:15px;
+    left:15px;
+    flex-direction:column;
+    gap:0;
+    padding:10px 16px;
+    background:#100d09f5;
+    border:1px solid var(--line);
+  }
+
   .navlinks.open{display:flex}
-  .navlinks a{padding:12px 4px;border-bottom:1px solid #b38a4022}
+
+  .navlinks a{
+    padding:12px 4px;
+    border-bottom:1px solid #b38a4022;
+  }
+
   .navbtn{display:block}
   .hero{padding-top:120px}
   .hero-photo{width:115px;height:115px}
@@ -209,64 +747,262 @@ button{font:inherit}
   .quote{font-size:24px;padding:25px 12px}
   .music{right:12px;bottom:12px}
   .toTop{right:14px;bottom:68px}
-  .lantern svg{width:48px;height:86px}
+
+  .lantern svg{
+    width:48px;
+    height:86px;
+  }
+
   .lantern.left{left:4vw}
   .lantern.right{right:4vw}
 }
+
+/* AKSESIBILITAS */
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .firefly,.hero h1:after,.section-title:after,.kicker:after,.music.playing .record{animation:none!important}
-  .lantern{animation:none;opacity:.9}
-  .reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none;will-change:auto}
-  .card,.card:before,.cta,.gallery img{transition:none}
+
+  .firefly,
+  .hero h1:after,
+  .section-title:after,
+  .kicker:after,
+  .music.playing .record{
+    animation:none!important;
+  }
+
+  .lantern{
+    animation:none;
+    opacity:.9;
+    transform:none;
+  }
+
+  .reveal,.reveal.show{
+    opacity:1;
+    transform:none;
+    filter:none;
+    transition:none;
+    will-change:auto;
+  }
+
+  .card,.card:before,.cta,.gallery img{
+    transition:none;
+  }
 }
 </style>
 </head>
+
 <body>
-<div class="bg-mosque"></div><div class="grain"></div><div class="topline" id="progress"></div>
-<!-- Dua lampion kecil tergantung di kiri dan kanan bagian atas. -->
-<div class="lantern left" aria-hidden="true"><svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-  
+<div class="bg-mosque"></div>
+<div class="grain"></div>
+<div class="topline" id="progress"></div>
+
+<!-- LAMPION -->
+<div class="lantern left" aria-hidden="true">
+<svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 13h16l6 9-3 34H9L6 22z"/>
   <path d="M7 23h26M10 56l10 11 10-11"/>
   <path d="M13 29h14v20H13z" opacity=".5"/>
   <path d="M20 34c-4 5-3 9 0 11 3-2 4-6 0-11z" fill="#ffd36a" stroke="#fff0bd" stroke-width=".8" class="lantern-flame"/>
-</svg></div>
-<div class="lantern right" aria-hidden="true"><svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-  
+</svg>
+</div>
+
+<div class="lantern right" aria-hidden="true">
+<svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
   <path d="M12 13h16l6 9-3 34H9L6 22z"/>
   <path d="M7 23h26M10 56l10 11 10-11"/>
   <path d="M13 29h14v20H13z" opacity=".5"/>
   <path d="M20 34c-4 5-3 9 0 11 3-2 4-6 0-11z" fill="#ffd36a" stroke="#fff0bd" stroke-width=".8" class="lantern-flame"/>
-</svg></div>
+</svg>
+</div>
+
 <header class="nav">
   <a class="brand" href="#home">RIZIEQ<small>ILMU · AMAL · DAKWAH</small></a>
   <button class="navbtn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
-  <nav class="navlinks" id="navlinks"><a href="#home">BERANDA</a><a href="#about">TENTANG</a><a href="#education">PENDIDIKAN</a><a href="#activity">AKTIVITAS</a><a href="#gallery">GALERI</a><a href="#contact">KONTAK</a></nav>
+  <nav class="navlinks" id="navlinks">
+    <a href="#home">BERANDA</a>
+    <a href="#about">TENTANG</a>
+    <a href="#education">PENDIDIKAN</a>
+    <a href="#activity">AKTIVITAS</a>
+    <a href="#gallery">GALERI</a>
+    <a href="#contact">KONTAK</a>
+  </nav>
 </header>
+
 <main>
-<section class="hero" id="home"><div class="hero-inner reveal"><div class="eyebrow">✦ Personal Portfolio · 2027 ✦</div><img class="hero-photo" src="assets/profil-muhammad-rizieq.png" alt="Foto Muhammad Rizieq"><h1>Muhammad Rizieq</h1><div class="role">Mahasiswa &amp; Pengajar</div><div class="ornament">۞</div><p>Terus belajar dan bertumbuh, memadukan nilai-nilai keislaman dengan wawasan akademis, serta berusaha mengabdikan ilmu melalui pendidikan dan dakwah agar kehadirannya dapat memberi manfaat bagi sesama.</p><a class="cta" href="#about">Jelajahi Portofolio <span>✧</span></a></div></section>
 
-<section class="section" id="about"><div class="wrap"><div class="kicker reveal">Mengenal lebih dekat</div><h2 class="section-title reveal">Tentang Saya</h2><div class="goldline"></div><p class="subtitle reveal">Mengenal perjalanan seorang pembelajar yang menjalani pendidikan tinggi, tumbuh dalam lingkungan pesantren, dan berusaha mengabdikan ilmu melalui kegiatan pendidikan serta dakwah.</p><div class="profile reveal"><div><h3>Muhammad Rizieq</h3><p>Saya merupakan mahasiswa aktif pada program S1 Hukum Syariah di Universitas Prabu Siliwangi sekaligus menjalani pengabdian sebagai pengajar di lingkungan Pondok Pesantren Ribath Nurul Falah. Perjalanan pendidikan di lingkungan pesantren membentuk kebiasaan untuk terus mempelajari Al-Qur’an, mendalami kajian keislaman, serta menjaga keseimbangan antara pencarian ilmu, pembentukan adab, dan pengamalan dalam kehidupan sehari-hari.</p><p>Dalam aktivitas keseharian, saya berusaha memadukan wawasan akademis dengan nilai-nilai yang dipelajari di pesantren. Ketertarikan saya berada pada bidang pendidikan, dakwah, dan pengembangan diri, termasuk pemanfaatan platform digital sebagai ruang belajar, berbagi gagasan, serta menyampaikan hal-hal yang bermanfaat. Bagi saya, proses belajar bukan hanya tentang memperoleh pengetahuan, melainkan juga tentang menumbuhkan tanggung jawab untuk mengamalkan dan membagikannya dengan cara yang baik.</p><p>Portofolio ini menjadi ruang dokumentasi perjalanan tersebut—mulai dari pendidikan, aktivitas pembelajaran, hingga kegiatan dan pemikiran yang terus berkembang. Setiap pengalaman saya pandang sebagai kesempatan untuk memperbaiki diri, memperluas wawasan, dan berusaha memberi manfaat bagi lingkungan sekitar.</p><div class="tags"><span class="tag">Mahasiswa</span><span class="tag">Pengajar</span><span class="tag">Pendidikan</span><span class="tag">Dakwah</span></div></div></div></div></section>
+<section class="hero" id="home">
+<div class="hero-inner reveal">
+  <div class="eyebrow">✦ Personal Portfolio · 2027 ✦</div>
+  <img class="hero-photo" src="assets/profil-muhammad-rizieq.png" alt="Foto Muhammad Rizieq">
+  <h1>Muhammad Rizieq</h1>
+  <div class="role">Mahasiswa &amp; Pengajar</div>
+  <div class="ornament">۞</div>
+  <p>Terus belajar dan bertumbuh, memadukan nilai-nilai keislaman dengan wawasan akademis, serta berusaha mengabdikan ilmu melalui pendidikan dan dakwah agar kehadirannya dapat memberi manfaat bagi sesama.</p>
+  <a class="cta" href="#about">Jelajahi Portofolio <span>✧</span></a>
+</div>
+</section>
 
-<section class="section" id="education"><div class="wrap"><div class="kicker reveal">Jejak pembelajaran</div><h2 class="section-title reveal">Pendidikan</h2><div class="goldline"></div><p class="subtitle reveal">Pendidikan menjadi perjalanan panjang untuk memperluas wawasan, membangun cara berpikir, serta membentuk sikap dan tanggung jawab dalam kehidupan.</p><div class="grid"><article class="card reveal"><h3>۞ Pendidikan Tinggi</h3><p><strong>Universitas Prabu Siliwangi</strong><br>S1 Hukum Syariah</p><p>Menjalani pendidikan tinggi pada bidang S1 Hukum Syariah sebagai ruang untuk memperdalam wawasan, memahami kajian hukum Islam, dan mengembangkan landasan akademis yang dapat berjalan berdampingan dengan nilai-nilai keislaman.</p></article><article class="card reveal"><h3>۞ Pendidikan Pesantren</h3><p><strong>Pondok Pesantren Ribath Nurul Falah</strong></p><p>Menjadi bagian dari lingkungan pendidikan pesantren yang memberi ruang untuk mempelajari Al-Qur’an serta mengenal kajian kitab klasik dan kontemporer. Proses ini turut menumbuhkan kedisiplinan belajar, penghargaan terhadap ilmu, dan perhatian pada adab.</p></article></div></div></section>
+<section class="section" id="about">
+<div class="wrap">
+  <div class="kicker reveal">Mengenal lebih dekat</div>
+  <h2 class="section-title reveal">Tentang Saya</h2>
+  <div class="goldline"></div>
+  <p class="subtitle reveal">Mengenal perjalanan seorang pembelajar yang menjalani pendidikan tinggi, tumbuh dalam lingkungan pesantren, dan berusaha mengabdikan ilmu melalui kegiatan pendidikan serta dakwah.</p>
 
-<section class="section" id="activity"><div class="wrap"><div class="kicker reveal">Belajar dan mengabdi</div><h2 class="section-title reveal">Aktivitas &amp; Pengalaman</h2><div class="goldline"></div><p class="subtitle reveal">Aktivitas sehari-hari mempertemukan proses belajar di perguruan tinggi dengan kegiatan berbagi ilmu di lingkungan pesantren. Keduanya menjadi bagian dari ikhtiar untuk terus bertumbuh, belajar dari pengalaman, dan menjalankan tanggung jawab dengan sebaik-baiknya.</p><div class="grid"><article class="card reveal"><h3>✦ Aktivitas Akademik</h3><p>Menjalani perkuliahan pada bidang Hukum Syariah sambil terus memperluas wawasan melalui proses membaca, mengikuti pembelajaran, dan mengembangkan pemahaman. Perjalanan akademik ini menjadi kesempatan untuk melatih ketekunan, berpikir lebih terarah, serta menghubungkan ilmu dengan persoalan kehidupan.</p></article><article class="card reveal"><h3>✦ Pengabdian Mengajar</h3><p>Mengambil bagian dalam kegiatan pengajaran dan pendampingan santri di lingkungan pesantren. Aktivitas ini menjadi ruang untuk berbagi pengetahuan, mendampingi proses belajar, serta mengingatkan pentingnya adab dan akhlak sebagai bagian dari perjalanan menuntut ilmu.</p></article><article class="card reveal"><h3>✦ Pembelajaran Al-Qur’an</h3><p>Kegiatan pembelajaran mencakup pengenalan bacaan Al-Qur’an melalui Iqra, tahsin, tahfiz, dan tajwid sesuai materi yang dipelajari. Proses belajar dilakukan dengan memperhatikan tahapan kemampuan santri, ketekunan dalam berlatih, serta pentingnya menjaga semangat untuk terus memperbaiki bacaan.</p></article><article class="card reveal"><h3>✦ Kajian Keislaman</h3><p>Turut mendampingi pembelajaran dasar fikih dan akidah serta kegiatan kajian kitab di lingkungan pesantren. Pembelajaran tersebut menjadi kesempatan untuk mengenal dasar-dasar ilmu keislaman, membangun pemahaman secara bertahap, dan menumbuhkan kebiasaan belajar dengan sikap hormat terhadap ilmu dan guru.</p></article></div></div></section>
+  <div class="profile reveal">
+    <div>
+      <h3>Muhammad Rizieq</h3>
+      <p>Saya merupakan mahasiswa aktif pada program S1 Hukum Syariah di Universitas Prabu Siliwangi sekaligus menjalani pengabdian sebagai pengajar di lingkungan Pondok Pesantren Ribath Nurul Falah. Perjalanan pendidikan di lingkungan pesantren membentuk kebiasaan untuk terus mempelajari Al-Qur’an, mendalami kajian keislaman, serta menjaga keseimbangan antara pencarian ilmu, pembentukan adab, dan pengamalan dalam kehidupan sehari-hari.</p>
+      <p>Dalam aktivitas keseharian, saya berusaha memadukan wawasan akademis dengan nilai-nilai yang dipelajari di pesantren. Ketertarikan saya berada pada bidang pendidikan, dakwah, dan pengembangan diri, termasuk pemanfaatan platform digital sebagai ruang belajar, berbagi gagasan, serta menyampaikan hal-hal yang bermanfaat. Bagi saya, proses belajar bukan hanya tentang memperoleh pengetahuan, melainkan juga tentang menumbuhkan tanggung jawab untuk mengamalkan dan membagikannya dengan cara yang baik.</p>
+      <p>Portofolio ini menjadi ruang dokumentasi perjalanan tersebut—mulai dari pendidikan, aktivitas pembelajaran, hingga kegiatan dan pemikiran yang terus berkembang. Setiap pengalaman saya pandang sebagai kesempatan untuk memperbaiki diri, memperluas wawasan, dan berusaha memberi manfaat bagi lingkungan sekitar.</p>
+      <div class="tags">
+        <span class="tag">Mahasiswa</span>
+        <span class="tag">Pengajar</span>
+        <span class="tag">Pendidikan</span>
+        <span class="tag">Dakwah</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
 
-<section class="section" id="values"><div class="wrap"><div class="kicker reveal">Pegangan perjalanan</div><h2 class="section-title reveal">Visi &amp; Filosofi</h2><div class="goldline"></div><div class="quote reveal">“Ilmu adalah amanah, dan mengabdi adalah perjalanan yang bermakna.”</div><p class="subtitle reveal" style="margin-top:28px">Menjadi pribadi yang berilmu, berintegritas, dan mampu memberikan kontribusi positif bagi masyarakat melalui pendidikan, dakwah, serta pengembangan ilmu pengetahuan.</p></div></section>
+<section class="section" id="education">
+<div class="wrap">
+  <div class="kicker reveal">Jejak pembelajaran</div>
+  <h2 class="section-title reveal">Pendidikan</h2>
+  <div class="goldline"></div>
+  <p class="subtitle reveal">Pendidikan menjadi perjalanan panjang untuk memperluas wawasan, membangun cara berpikir, serta membentuk sikap dan tanggung jawab dalam kehidupan.</p>
 
-<section class="section" id="gallery"><div class="wrap"><div class="kicker reveal">Dokumentasi perjalanan</div><h2 class="section-title reveal">Galeri Dokumentasi</h2><div class="goldline"></div><p class="subtitle reveal">Dua ruang dokumentasi yang dipisahkan berdasarkan perjalanan pendidikan: suasana pembelajaran dan kehidupan di pesantren, serta pengalaman akademik dan kebersamaan di lingkungan kampus.</p>
-<div class="gallery-group" id="galeri-pondok"><div class="kicker reveal">Lingkungan pendidikan Islam</div><h3 class="section-title reveal" style="font-size:clamp(31px,5vw,43px)">Pondok Pesantren Ribath Nurul Falah</h3><p class="subtitle reveal">Bagian ini menghimpun dokumentasi lingkungan pondok, suasana belajar, dan kegiatan keseharian. Pesantren menjadi salah satu ruang penting dalam perjalanan menuntut ilmu, mengenal Al-Qur’an, mempelajari kajian keislaman, serta membangun kedisiplinan dan adab.</p><div class="gallery reveal"><a href="assets/pondok-area.jpg"><img loading="lazy" decoding="async" src="assets/pondok-area.jpg" alt="Area Pondok Pesantren Ribath Nurul Falah"></a><a href="assets/pondok-malam.jpg"><img loading="lazy" decoding="async" src="assets/pondok-malam.jpg" alt="Suasana pondok pada malam hari"></a><a href="assets/pondok-pembelajaran-1.jpg"><img loading="lazy" decoding="async" src="assets/pondok-pembelajaran-1.jpg" alt="Suasana pembelajaran di pondok"></a><a href="assets/pondok-suasana-senja.jpg"><img loading="lazy" decoding="async" src="assets/pondok-suasana-senja.jpg" alt="Suasana pondok pada waktu senja"></a></div></div>
-<div class="gallery-group" id="galeri-kampus" style="margin-top:76px"><div class="kicker reveal">Perjalanan akademik</div><h3 class="section-title reveal" style="font-size:clamp(31px,5vw,43px)">Universitas Islam Prabu Siliwangi</h3><p class="subtitle reveal">Dokumentasi ini merekam sebagian suasana kampus, lingkungan akademik, dan kebersamaan. Perjalanan perkuliahan pada program S1 Hukum Syariah menjadi kesempatan untuk memperluas wawasan, melatih cara berpikir, dan mengembangkan pemahaman terhadap kajian hukum Islam.</p><div class="gallery reveal"><a href="assets/kampus-kebersamaan-1.jpg"><img loading="lazy" decoding="async" src="assets/kampus-kebersamaan-1.jpg" alt="Dokumentasi kebersamaan kampus"></a><a href="assets/kampus-kebersamaan-2.jpg"><img loading="lazy" decoding="async" src="assets/kampus-kebersamaan-2.jpg" alt="Dokumentasi kegiatan dan kebersamaan kampus"></a><a href="assets/kampus-lingkungan.jpg"><img loading="lazy" decoding="async" src="assets/kampus-lingkungan.jpg" alt="Dokumentasi lingkungan kampus"></a></div></div>
-<div class="profile reveal" style="margin-top:65px"><h3 style="font-size:32px">Tentang Lembaga Pendidikan</h3><p><strong>Pondok Pesantren Ribath Nurul Falah</strong> tercatat dalam referensi data pendidikan pemerintah sebagai satuan pendidikan pondok pesantren yang beralamat di Kampung Cipetir, Desa Tugujaya, Kecamatan Cigombong, Kabupaten Bogor, Jawa Barat. Dalam perjalanan pribadi ini, lingkungan pesantren menjadi ruang untuk belajar, mengembangkan pemahaman keislaman, dan menjalani kegiatan pengabdian sebagai pengajar.</p><p><strong>Universitas Islam Prabu Siliwangi (UNIPRAS)</strong> merupakan perguruan tinggi yang tercatat berlokasi di wilayah Parakan Muncang, Kecamatan Nanggung, Kabupaten Bogor. Di kampus inilah perjalanan akademik pada program S1 Hukum Syariah dijalani sebagai bagian dari upaya memperluas ilmu dan wawasan.</p><p style="font-size:11px;color:#b7aa91">Rujukan informasi: <a href="https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70048667" target="_blank" rel="noopener" style="text-decoration:underline;color:#e7cb8d">Data Pendidikan Kemendikdasmen</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Universitas+Islam+Prabu+Siliwangi+Bogor" target="_blank" rel="noopener" style="text-decoration:underline;color:#e7cb8d">Lokasi UNIPRAS</a></p></div>
-</div></section>
+  <div class="grid">
+    <article class="card reveal">
+      <h3>۞ Pendidikan Tinggi</h3>
+      <p><strong>Universitas Prabu Siliwangi</strong><br>S1 Hukum Syariah</p>
+      <p>Menjalani pendidikan tinggi pada bidang S1 Hukum Syariah sebagai ruang untuk memperdalam wawasan, memahami kajian hukum Islam, dan mengembangkan landasan akademis yang dapat berjalan berdampingan dengan nilai-nilai keislaman.</p>
+    </article>
 
-<section class="section" id="contact"><div class="wrap contact"><div class="kicker reveal">Terhubung dan berbagi</div><h2 class="section-title reveal">Hubungi Saya</h2><div class="goldline"></div><p class="reveal">Ruang komunikasi ini terbuka untuk bertukar gagasan, berdiskusi mengenai pendidikan dan kegiatan keilmuan, maupun menjajaki kolaborasi yang positif. Semoga setiap pertemuan dan percakapan dapat menjadi jalan untuk saling belajar, memperluas manfaat, dan menghadirkan kontribusi yang baik.</p><div class="reveal" style="margin-top:25px"><a class="cta" href="https://instagram.com/riz.one" target="_blank" rel="noopener">Instagram · @riz.one</a></div></div></section>
+    <article class="card reveal">
+      <h3>۞ Pendidikan Pesantren</h3>
+      <p><strong>Pondok Pesantren Ribath Nurul Falah</strong></p>
+      <p>Menjadi bagian dari lingkungan pendidikan pesantren yang memberi ruang untuk mempelajari Al-Qur’an serta mengenal kajian kitab klasik dan kontemporer. Proses ini turut menumbuhkan kedisiplinan belajar, penghargaan terhadap ilmu, dan perhatian pada adab.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="section" id="activity">
+<div class="wrap">
+  <div class="kicker reveal">Belajar dan mengabdi</div>
+  <h2 class="section-title reveal">Aktivitas &amp; Pengalaman</h2>
+  <div class="goldline"></div>
+  <p class="subtitle reveal">Aktivitas sehari-hari mempertemukan proses belajar di perguruan tinggi dengan kegiatan berbagi ilmu di lingkungan pesantren. Keduanya menjadi bagian dari ikhtiar untuk terus bertumbuh, belajar dari pengalaman, dan menjalankan tanggung jawab dengan sebaik-baiknya.</p>
+
+  <div class="grid">
+    <article class="card reveal">
+      <h3>✦ Aktivitas Akademik</h3>
+      <p>Menjalani perkuliahan pada bidang Hukum Syariah sambil terus memperluas wawasan melalui proses membaca, mengikuti pembelajaran, dan mengembangkan pemahaman. Perjalanan akademik ini menjadi kesempatan untuk melatih ketekunan, berpikir lebih terarah, serta menghubungkan ilmu dengan persoalan kehidupan.</p>
+    </article>
+
+    <article class="card reveal">
+      <h3>✦ Pengabdian Mengajar</h3>
+      <p>Mengambil bagian dalam kegiatan pengajaran dan pendampingan santri di lingkungan pesantren. Aktivitas ini menjadi ruang untuk berbagi pengetahuan, mendampingi proses belajar, serta mengingatkan pentingnya adab dan akhlak sebagai bagian dari perjalanan menuntut ilmu.</p>
+    </article>
+
+    <article class="card reveal">
+      <h3>✦ Pembelajaran Al-Qur’an</h3>
+      <p>Kegiatan pembelajaran mencakup pengenalan bacaan Al-Qur’an melalui Iqra, tahsin, tahfiz, dan tajwid sesuai materi yang dipelajari. Proses belajar dilakukan dengan memperhatikan tahapan kemampuan santri, ketekunan dalam berlatih, serta pentingnya menjaga semangat untuk terus memperbaiki bacaan.</p>
+    </article>
+
+    <article class="card reveal">
+      <h3>✦ Kajian Keislaman</h3>
+      <p>Turut mendampingi pembelajaran dasar fikih dan akidah serta kegiatan kajian kitab di lingkungan pesantren. Pembelajaran tersebut menjadi kesempatan untuk mengenal dasar-dasar ilmu keislaman, membangun pemahaman secara bertahap, dan menumbuhkan kebiasaan belajar dengan sikap hormat terhadap ilmu dan guru.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="section" id="values">
+<div class="wrap">
+  <div class="kicker reveal">Pegangan perjalanan</div>
+  <h2 class="section-title reveal">Visi &amp; Filosofi</h2>
+  <div class="goldline"></div>
+  <div class="quote reveal">“Ilmu adalah amanah, dan mengabdi adalah perjalanan yang bermakna.”</div>
+  <p class="subtitle reveal" style="margin-top:28px">Menjadi pribadi yang berilmu, berintegritas, dan mampu memberikan kontribusi positif bagi masyarakat melalui pendidikan, dakwah, serta pengembangan ilmu pengetahuan.</p>
+</div>
+</section>
+
+<section class="section" id="gallery">
+<div class="wrap">
+  <div class="kicker reveal">Dokumentasi perjalanan</div>
+  <h2 class="section-title reveal">Galeri Dokumentasi</h2>
+  <div class="goldline"></div>
+  <p class="subtitle reveal">Dua ruang dokumentasi yang dipisahkan berdasarkan perjalanan pendidikan: suasana pembelajaran dan kehidupan di pesantren, serta pengalaman akademik dan kebersamaan di lingkungan kampus.</p>
+
+  <div class="gallery-group" id="galeri-pondok">
+    <div class="kicker reveal">Lingkungan pendidikan Islam</div>
+    <h3 class="section-title reveal" style="font-size:clamp(31px,5vw,43px)">Pondok Pesantren Ribath Nurul Falah</h3>
+    <p class="subtitle reveal">Bagian ini menghimpun dokumentasi lingkungan pondok, suasana belajar, dan kegiatan keseharian. Pesantren menjadi salah satu ruang penting dalam perjalanan menuntut ilmu, mengenal Al-Qur’an, mempelajari kajian keislaman, serta membangun kedisiplinan dan adab.</p>
+
+    <div class="gallery reveal">
+      <a href="assets/pondok-area.jpg"><img loading="lazy" decoding="async" src="assets/pondok-area.jpg" alt="Area Pondok Pesantren Ribath Nurul Falah"></a>
+      <a href="assets/pondok-malam.jpg"><img loading="lazy" decoding="async" src="assets/pondok-malam.jpg" alt="Suasana pondok pada malam hari"></a>
+      <a href="assets/pondok-pembelajaran-1.jpg"><img loading="lazy" decoding="async" src="assets/pondok-pembelajaran-1.jpg" alt="Suasana pembelajaran di pondok"></a>
+      <a href="assets/pondok-suasana-senja.jpg"><img loading="lazy" decoding="async" src="assets/pondok-suasana-senja.jpg" alt="Suasana pondok pada waktu senja"></a>
+    </div>
+  </div>
+
+  <div class="gallery-group" id="galeri-kampus" style="margin-top:76px">
+    <div class="kicker reveal">Perjalanan akademik</div>
+    <h3 class="section-title reveal" style="font-size:clamp(31px,5vw,43px)">Universitas Islam Prabu Siliwangi</h3>
+    <p class="subtitle reveal">Dokumentasi ini merekam sebagian suasana kampus, lingkungan akademik, dan kebersamaan. Perjalanan perkuliahan pada program S1 Hukum Syariah menjadi kesempatan untuk memperluas wawasan, melatih cara berpikir, dan mengembangkan pemahaman terhadap kajian hukum Islam.</p>
+
+    <div class="gallery reveal">
+      <a href="assets/kampus-kebersamaan-1.jpg"><img loading="lazy" decoding="async" src="assets/kampus-kebersamaan-1.jpg" alt="Dokumentasi kebersamaan kampus"></a>
+      <a href="assets/kampus-kebersamaan-2.jpg"><img loading="lazy" decoding="async" src="assets/kampus-kebersamaan-2.jpg" alt="Dokumentasi kegiatan dan kebersamaan kampus"></a>
+      <a href="assets/kampus-lingkungan.jpg"><img loading="lazy" decoding="async" src="assets/kampus-lingkungan.jpg" alt="Dokumentasi lingkungan kampus"></a>
+    </div>
+  </div>
+
+  <div class="profile reveal" style="margin-top:65px">
+    <h3 style="font-size:32px">Tentang Lembaga Pendidikan</h3>
+    <p><strong>Pondok Pesantren Ribath Nurul Falah</strong> tercatat dalam referensi data pendidikan pemerintah sebagai satuan pendidikan pondok pesantren yang beralamat di Kampung Cipetir, Desa Tugujaya, Kecamatan Cigombong, Kabupaten Bogor, Jawa Barat. Dalam perjalanan pribadi ini, lingkungan pesantren menjadi ruang untuk belajar, mengembangkan pemahaman keislaman, dan menjalani kegiatan pengabdian sebagai pengajar.</p>
+    <p><strong>Universitas Islam Prabu Siliwangi (UNIPRAS)</strong> merupakan perguruan tinggi yang tercatat berlokasi di wilayah Parakan Muncang, Kecamatan Nanggung, Kabupaten Bogor. Di kampus inilah perjalanan akademik pada program S1 Hukum Syariah dijalani sebagai bagian dari upaya memperluas ilmu dan wawasan.</p>
+    <p style="font-size:11px;color:#b7aa91">
+      Rujukan informasi:
+      <a href="https://referensi.data.kemendikdasmen.go.id/pendidikan/npsn/70048667" target="_blank" rel="noopener" style="text-decoration:underline;color:#e7cb8d">Data Pendidikan Kemendikdasmen</a>
+      ·
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Universitas+Islam+Prabu+Siliwangi+Bogor" target="_blank" rel="noopener" style="text-decoration:underline;color:#e7cb8d">Lokasi UNIPRAS</a>
+    </p>
+  </div>
+</div>
+</section>
+
+<section class="section" id="contact">
+<div class="wrap contact">
+  <div class="kicker reveal">Terhubung dan berbagi</div>
+  <h2 class="section-title reveal">Hubungi Saya</h2>
+  <div class="goldline"></div>
+  <p class="reveal">Ruang komunikasi ini terbuka untuk bertukar gagasan, berdiskusi mengenai pendidikan dan kegiatan keilmuan, maupun menjajaki kolaborasi yang positif. Semoga setiap pertemuan dan percakapan dapat menjadi jalan untuk saling belajar, memperluas manfaat, dan menghadirkan kontribusi yang baik.</p>
+  <div class="reveal" style="margin-top:25px">
+    <a class="cta" href="https://instagram.com/riz.one" target="_blank" rel="noopener">Instagram · @riz.one</a>
+  </div>
+</div>
+</section>
+
 </main>
-<footer class="footer">BERILMU · BERAKHLAK · BERKARYA<br><br>© 2027 Muhammad Rizieq · Personal Portfolio</footer>
 
-<button class="music" id="musicBtn" type="button" aria-label="Putar atau hentikan musik"><span class="record" aria-hidden="true"><span class="record-hole"></span></span><span id="musicLabel">MUSIK: MATI</span></button>
+<footer class="footer">
+BERILMU · BERAKHLAK · BERKARYA
+<br><br>
+© 2027 Muhammad Rizieq · Personal Portfolio
+</footer>
+
+<button class="music" id="musicBtn" type="button" aria-label="Putar atau hentikan musik">
+  <span class="record" aria-hidden="true"><span class="record-hole"></span></span>
+  <span id="musicLabel">MUSIK: MATI</span>
+</button>
+
 <audio id="bgMusic" loop preload="none" src="assets/backsound-islami.mp3"></audio>
+
 <button class="toTop" id="toTop" aria-label="Kembali ke atas">↑</button>
 
 <div id="photoLightbox" aria-hidden="true" style="display:none;position:fixed;inset:0;background:#000e;z-index:50;place-items:center;padding:20px;cursor:zoom-out">
@@ -276,6 +1012,7 @@ button{font:inherit}
 
 <script>
 const $=s=>document.querySelector(s);
+
 const nav=$('#navlinks');
 const menuBtn=$('#menuBtn');
 
@@ -283,31 +1020,43 @@ menuBtn.addEventListener('click',()=>{
   const opened=nav.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded',String(opened));
 });
+
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
   nav.classList.remove('open');
   menuBtn.setAttribute('aria-expanded','false');
 }));
 
+/* PROGRESS BAR DAN TOMBOL KEMBALI KE ATAS */
+
 const progress=$('#progress');
 const topBtn=$('#toTop');
+
 let scrollTick=false;
+
 function updateScrollUI(){
   const max=document.documentElement.scrollHeight-innerHeight;
+
   progress.style.width=(max>0?scrollY/max*100:0)+'%';
   topBtn.classList.toggle('show',scrollY>500);
+
   scrollTick=false;
 }
+
 addEventListener('scroll',()=>{
   if(!scrollTick){
     requestAnimationFrame(updateScrollUI);
     scrollTick=true;
   }
 },{passive:true});
-topBtn.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 
-/* Reveal diaktifkan setelah observer siap. Elemen langsung ditampilkan
-   sebagai fallback bila IntersectionObserver tidak didukung browser. */
+topBtn.addEventListener('click',()=>{
+  scrollTo({top:0,behavior:'smooth'});
+});
+
+/* REVEAL: BARU MUNCUL SAAT ELEMEN MASUK VIEWPORT */
+
 if('IntersectionObserver' in window){
+
   const io=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
@@ -315,32 +1064,49 @@ if('IntersectionObserver' in window){
         io.unobserve(entry.target);
       }
     });
-  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>{el.classList.add('show');io.observe(el);});
+  },{
+    threshold:.12,
+    rootMargin:'0px 0px -35px 0px'
+  });
+
+  /* Jangan tambahkan show sebelum elemen terlihat.
+     Observer yang akan memicu fade-in ketika discroll. */
+  document.querySelectorAll('.reveal').forEach(el=>{
+    io.observe(el);
+  });
+
 }else{
-  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
+  /* Fallback untuk browser yang tidak mendukung IntersectionObserver */
+  document.querySelectorAll('.reveal').forEach(el=>{
+    el.classList.add('show');
+  });
 }
 
-/* Lampion statis: dua buah di kiri dan kanan atas, tanpa gerakan. */
+/* KUNANG-KUNANG DEKORATIF */
 
-/* Kunang-kunang dekoratif, bergerak ringan tanpa mengubah layout. */
 const fireflyTotal=window.innerWidth<600?12:22;
+
 for(let i=0;i<fireflyTotal;i++){
   const f=document.createElement('i');
+
   f.className='firefly';
   f.style.left=(Math.random()*100)+'vw';
   f.style.top=(Math.random()*100)+'vh';
+
   f.style.setProperty('--fly-time',(10+Math.random()*15)+'s');
   f.style.setProperty('--fly-delay',(-Math.random()*20)+'s');
   f.style.setProperty('--fly-x',(-65+Math.random()*130)+'px');
   f.style.setProperty('--fly-y',(-90+Math.random()*180)+'px');
+
   document.body.appendChild(f);
 }
 
-/* Musik: label mengikuti kondisi audio sebenarnya. */
+/* MUSIK */
+
 const audio=$('#bgMusic');
 const musicBtn=$('#musicBtn');
 const musicLabel=$('#musicLabel');
+
 musicBtn.addEventListener('click',async()=>{
   if(audio.paused){
     try{
@@ -354,45 +1120,60 @@ musicBtn.addEventListener('click',async()=>{
     audio.pause();
   }
 });
+
 audio.addEventListener('pause',()=>{
   musicBtn.classList.remove('playing');
   musicLabel.textContent='MUSIK: MATI';
 });
+
 audio.addEventListener('play',()=>{
   musicBtn.classList.add('playing');
   musicLabel.textContent='MUSIK: HIDUP';
 });
+
 audio.addEventListener('error',()=>{
   musicBtn.classList.remove('playing');
   musicLabel.textContent='FILE MP3 BELUM TERSEDIA';
 });
 
-/* Galeri lightbox */
+/* GALERI LIGHTBOX */
+
 const lightbox=$('#photoLightbox');
 const lightboxImage=$('#photoLightboxImage');
+
 function closePhoto(){
   lightbox.style.display='none';
   lightbox.setAttribute('aria-hidden','true');
   lightboxImage.src='';
   document.body.style.overflow='';
 }
+
 document.querySelectorAll('.gallery a').forEach(a=>{
   a.addEventListener('click',e=>{
     e.preventDefault();
+
     lightboxImage.src=a.href;
     lightboxImage.alt=a.querySelector('img')?.alt||'Foto dokumentasi';
+
     lightbox.style.display='grid';
     lightbox.setAttribute('aria-hidden','false');
+
     document.body.style.overflow='hidden';
   });
 });
+
 $('#photoLightboxClose').addEventListener('click',closePhoto);
+
 lightbox.addEventListener('click',e=>{
   if(e.target===lightbox)closePhoto();
 });
+
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&lightbox.style.display==='grid')closePhoto();
+  if(e.key==='Escape'&&lightbox.style.display==='grid'){
+    closePhoto();
+  }
 });
 </script>
+
 </body>
 </html>
