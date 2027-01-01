@@ -48,7 +48,7 @@ button{font:inherit}
 .cta{display:inline-flex;gap:10px;align-items:center;border:1px solid #b58a45;padding:12px 22px;color:#f4d998;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(120deg,#21180d,#0c0a08);transition:box-shadow .3s,background .3s}
 .cta:hover{box-shadow:0 0 24px #d6a54c44;background:#2a1d0b}
 
-/* Dua lampion besar yang tergantung di sisi atas, diam tanpa bergoyang. */
+/* Dua lampion kecil yang tergantung di sisi atas, diam tanpa bergoyang. */
 .lantern{
   position:fixed;
   top:0;
@@ -67,15 +67,15 @@ button{font:inherit}
   top:0;
   left:50%;
   width:1.5px;
-  height:7cm;
+  height:3cm;
   background:linear-gradient(#d9b66d,#f4d99b);
   box-shadow:0 0 5px #f4c96e88;
 }
 .lantern svg{
   display:block;
-  width:78px;
-  height:140px;
-  margin-top:7cm;
+  width:58px;
+  height:104px;
+  margin-top:3cm;
   overflow:visible;
   filter:drop-shadow(0 0 12px #f4c96e99);
 }
@@ -138,13 +138,60 @@ button{font:inherit}
 .footer{text-align:center;padding:35px 20px;color:#98886d;font-size:10px;letter-spacing:1px;border-top:1px solid #d4aa5424}
 
 /* Reveal: elemen baru tampil lembut ketika masuk viewport. */
-.reveal{opacity:0;transform:none;filter:none;transition:opacity 1.5s ease;will-change:opacity}
-.reveal.show{opacity:1;transform:none;filter:none}
+/* Teks dan konten muncul perlahan dengan fade-in, tanpa bergeser. */
+.reveal{
+  opacity:0;
+  transform:none;
+  filter:none;
+  transition:opacity 2.2s cubic-bezier(.22,.61,.36,1);
+  will-change:opacity;
+}
+.reveal.show{
+  opacity:1;
+  transform:none;
+  filter:none;
+}
 .toTop{position:fixed;right:20px;bottom:75px;z-index:24;width:38px;height:38px;border:1px solid var(--line);background:#161109;color:var(--gold2);border-radius:50%;display:none;cursor:pointer}
 .toTop.show{display:block}
-.hero h1:after,.section-title:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:28%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff2c780,transparent);animation:titleShimmer 7.5s ease-in-out infinite;pointer-events:none}
-.kicker{overflow:hidden}
-.kicker:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:24%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#fff2c76b,transparent);animation:titleShimmer 8.5s ease-in-out infinite;pointer-events:none}
+.hero h1,.section-title{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.hero h1:after,.section-title:after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-45%;
+  width:28%;
+  transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,#fff2c780,transparent);
+  animation:titleShimmer 7.5s ease-in-out infinite;
+  pointer-events:none;
+  z-index:1;
+}
+.kicker{
+  position:relative;
+  display:table;
+  margin-left:auto;
+  margin-right:auto;
+  overflow:hidden;
+  isolation:isolate;
+}
+.kicker:after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:-45%;
+  width:24%;
+  transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,#fff2c76b,transparent);
+  animation:titleShimmer 8.5s ease-in-out infinite;
+  pointer-events:none;
+  z-index:1;
+}
 @keyframes titleShimmer{0%,62%{left:-45%;opacity:0}68%{opacity:.8}88%,100%{left:125%;opacity:0}}
 @media(max-width:700px){
   .nav{padding:12px 18px;backdrop-filter:none}
@@ -162,7 +209,7 @@ button{font:inherit}
   .quote{font-size:24px;padding:25px 12px}
   .music{right:12px;bottom:12px}
   .toTop{right:14px;bottom:68px}
-  .lantern svg{width:66px;height:118px}
+  .lantern svg{width:48px;height:86px}
   .lantern.left{left:4vw}
   .lantern.right{right:4vw}
 }
@@ -177,7 +224,7 @@ button{font:inherit}
 </head>
 <body>
 <div class="bg-mosque"></div><div class="grain"></div><div class="topline" id="progress"></div>
-<!-- Dua lampion besar tergantung di kiri dan kanan bagian atas. -->
+<!-- Dua lampion kecil tergantung di kiri dan kanan bagian atas. -->
 <div class="lantern left" aria-hidden="true"><svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 13h16l6 9-3 34H9L6 22z"/>
