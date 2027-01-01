@@ -48,29 +48,39 @@ button{font:inherit}
 .cta{display:inline-flex;gap:10px;align-items:center;border:1px solid #b58a45;padding:12px 22px;color:#f4d998;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(120deg,#21180d,#0c0a08);transition:box-shadow .3s,background .3s}
 .cta:hover{box-shadow:0 0 24px #d6a54c44;background:#2a1d0b}
 
-/* Dua lampion dekoratif yang tergantung di sisi atas dan bergoyang lembut. */
+/* Dua lampion besar yang tergantung di sisi atas, diam tanpa bergoyang. */
 .lantern{
   position:fixed;
   top:0;
   z-index:2;
   pointer-events:none;
   color:#f4c96e;
-  opacity:.78;
-  transform-origin:50% 0;
-  animation:lanternSwing 4.8s ease-in-out infinite alternate;
-  will-change:transform;
+  opacity:.9;
+  transform:none;
+  animation:none;
 }
-.lantern.left{left:7vw}
-.lantern.right{right:7vw;animation-delay:-2.4s}
+.lantern.left{left:6vw}
+.lantern.right{right:6vw}
 .lantern svg{
-  width:42px;
-  height:74px;
-  filter:drop-shadow(0 0 8px #f4c96e);
+  width:62px;
+  height:112px;
+  overflow:visible;
+  filter:drop-shadow(0 0 10px #f4c96e88);
 }
-@keyframes lanternSwing{
-  0%{transform:rotate(-9deg)}
-  50%{transform:rotate(0deg)}
-  100%{transform:rotate(9deg)}
+.lantern-flame{
+  fill:#ffe6a0;
+  stroke:#fff0bd;
+  stroke-width:.65;
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:flameFlicker 1.15s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 4px #ffd36a) drop-shadow(0 0 8px #f3a72d);
+}
+.lantern.right .lantern-flame{animation-delay:-.55s}
+@keyframes flameFlicker{
+  0%{opacity:.62;transform:scale(.78)}
+  45%{opacity:1;transform:scale(1.08)}
+  100%{opacity:.78;transform:scale(.9)}
 }
 .firefly{position:fixed;z-index:4;width:4px;height:4px;border-radius:50%;pointer-events:none;background:#ffe7a0;box-shadow:0 0 6px 2px #f5d477,0 0 15px 4px #d9a94d88;opacity:0;animation:fireflyFlight var(--fly-time,12s) ease-in-out var(--fly-delay,0s) infinite}
 @keyframes fireflyFlight{
@@ -156,9 +166,21 @@ button{font:inherit}
 </head>
 <body>
 <div class="bg-mosque"></div><div class="grain"></div><div class="topline" id="progress"></div>
-<!-- Template lampion disalin oleh JavaScript dengan posisi dan jeda acak. -->
-<div class="lantern left" aria-hidden="true"><svg viewBox="0 0 32 56" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 1v8M10 9h12l4 7-2 23H8L6 16zM8 16h16M10 39l6 8 6-8M12 22h8v10h-8z"/><path d="M16 23v8M12 27h8"/></svg></div>
-<div class="lantern right" aria-hidden="true"><svg viewBox="0 0 32 56" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 1v8M10 9h12l4 7-2 23H8L6 16zM8 16h16M10 39l6 8 6-8M12 22h8v10h-8z"/><path d="M16 23v8M12 27h8"/></svg></div>
+<!-- Dua lampion besar tergantung di kiri dan kanan bagian atas. -->
+<div class="lantern left" aria-hidden="true"><svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 0v13"/>
+  <path d="M12 13h16l6 9-3 34H9L6 22z"/>
+  <path d="M7 23h26M10 56l10 11 10-11"/>
+  <path d="M13 29h14v20H13z" opacity=".5"/>
+  <path d="M20 34c-4 5-3 9 0 11 3-2 4-6 0-11z" fill="#ffd36a" stroke="#fff0bd" stroke-width=".8" class="lantern-flame"/>
+</svg></div>
+<div class="lantern right" aria-hidden="true"><svg viewBox="0 0 40 72" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M20 0v13"/>
+  <path d="M12 13h16l6 9-3 34H9L6 22z"/>
+  <path d="M7 23h26M10 56l10 11 10-11"/>
+  <path d="M13 29h14v20H13z" opacity=".5"/>
+  <path d="M20 34c-4 5-3 9 0 11 3-2 4-6 0-11z" fill="#ffd36a" stroke="#fff0bd" stroke-width=".8" class="lantern-flame"/>
+</svg></div>
 <header class="nav">
   <a class="brand" href="#home">RIZIEQ<small>ILMU · AMAL · DAKWAH</small></a>
   <button class="navbtn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
