@@ -48,15 +48,29 @@ button{font:inherit}
 .cta{display:inline-flex;gap:10px;align-items:center;border:1px solid #b58a45;padding:12px 22px;color:#f4d998;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(120deg,#21180d,#0c0a08);transition:box-shadow .3s,background .3s}
 .cta:hover{box-shadow:0 0 24px #d6a54c44;background:#2a1d0b}
 
-/* Lampion: dibuat dinamis dari JavaScript, bergerak dari bawah ke atas lalu fade-out. */
-.lantern{position:fixed;top:0;left:0;z-index:2;pointer-events:none;color:#f4c96e;opacity:0;will-change:transform,opacity;animation:lanternFly var(--duration,38s) linear var(--delay,0s) infinite}
-.lantern svg{width:42px;height:74px;filter:drop-shadow(0 0 8px #f4c96e)}
-@keyframes lanternFly{
-  0%{transform:translate3d(0,115vh,0) scale(var(--scale,.8));opacity:0}
-  10%{opacity:.62}
-  76%{opacity:.62}
-  90%{opacity:.28}
-  100%{transform:translate3d(var(--drift,0px),-150px,0) scale(var(--scale,.8));opacity:0}
+/* Dua lampion dekoratif yang tergantung di sisi atas dan bergoyang lembut. */
+.lantern{
+  position:fixed;
+  top:0;
+  z-index:2;
+  pointer-events:none;
+  color:#f4c96e;
+  opacity:.78;
+  transform-origin:50% 0;
+  animation:lanternSwing 4.8s ease-in-out infinite alternate;
+  will-change:transform;
+}
+.lantern.left{left:7vw}
+.lantern.right{right:7vw;animation-delay:-2.4s}
+.lantern svg{
+  width:42px;
+  height:74px;
+  filter:drop-shadow(0 0 8px #f4c96e);
+}
+@keyframes lanternSwing{
+  0%{transform:rotate(-9deg)}
+  50%{transform:rotate(0deg)}
+  100%{transform:rotate(9deg)}
 }
 .firefly{position:fixed;z-index:4;width:4px;height:4px;border-radius:50%;pointer-events:none;background:#ffe7a0;box-shadow:0 0 6px 2px #f5d477,0 0 15px 4px #d9a94d88;opacity:0;animation:fireflyFlight var(--fly-time,12s) ease-in-out var(--fly-delay,0s) infinite}
 @keyframes fireflyFlight{
@@ -128,11 +142,13 @@ button{font:inherit}
   .music{right:12px;bottom:12px}
   .toTop{right:14px;bottom:68px}
   .lantern svg{width:34px;height:58px}
+  .lantern.left{left:4vw}
+  .lantern.right{right:4vw}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .lantern,.firefly,.hero h1:after,.section-title:after,.kicker:after,.music.playing .record{animation:none!important}
-  .lantern{opacity:.35}
+  .firefly,.hero h1:after,.section-title:after,.kicker:after,.music.playing .record{animation:none!important}
+  .lantern{animation:none;opacity:.65}
   .reveal,.reveal.show{opacity:1;transform:none;filter:none;transition:none;will-change:auto}
   .card,.card:before,.cta,.gallery img{transition:none}
 }
@@ -141,7 +157,8 @@ button{font:inherit}
 <body>
 <div class="bg-mosque"></div><div class="grain"></div><div class="topline" id="progress"></div>
 <!-- Template lampion disalin oleh JavaScript dengan posisi dan jeda acak. -->
-<div class="lantern" aria-hidden="true"><svg viewBox="0 0 32 56" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 1v8M10 9h12l4 7-2 23H8L6 16zM8 16h16M10 39l6 8 6-8M12 22h8v10h-8z"/><path d="M16 23v8M12 27h8"/></svg></div>
+<div class="lantern left" aria-hidden="true"><svg viewBox="0 0 32 56" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 1v8M10 9h12l4 7-2 23H8L6 16zM8 16h16M10 39l6 8 6-8M12 22h8v10h-8z"/><path d="M16 23v8M12 27h8"/></svg></div>
+<div class="lantern right" aria-hidden="true"><svg viewBox="0 0 32 56" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M16 1v8M10 9h12l4 7-2 23H8L6 16zM8 16h16M10 39l6 8 6-8M12 22h8v10h-8z"/><path d="M16 23v8M12 27h8"/></svg></div>
 <header class="nav">
   <a class="brand" href="#home">RIZIEQ<small>ILMU · AMAL · DAKWAH</small></a>
   <button class="navbtn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -224,21 +241,7 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.reveal').forEach(el=>el.classList.add('show'));
 }
 
-/* Lampion dibuat dengan jeda acak agar tersebar sepanjang layar,
-   bukan muncul berkelompok di bagian atas. */
-const lanternTemplate=document.querySelector('.lantern');
-const lanternTotal=window.innerWidth<600?12:20;
-for(let i=0;i<lanternTotal;i++){
-  const lantern=lanternTemplate.cloneNode(true);
-  const duration=30+Math.random()*25;
-  lantern.style.left=(3+Math.random()*94)+'vw';
-  lantern.style.setProperty('--duration',duration+'s');
-  lantern.style.setProperty('--delay',(-Math.random()*duration)+'s');
-  lantern.style.setProperty('--drift',(-45+Math.random()*90)+'px');
-  lantern.style.setProperty('--scale',(0.55+Math.random()*0.65).toFixed(2));
-  document.body.appendChild(lantern);
-}
-lanternTemplate.remove();
+/* Lampion dibuat statis: dua buah di kiri dan kanan atas, hanya bergoyang. */
 
 /* Kunang-kunang dekoratif, bergerak ringan tanpa mengubah layout. */
 const fireflyTotal=window.innerWidth<600?12:22;
