@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Portofolio Muhammad Rizieq — Mahasiswa S1 Hukum Syariah dan pengajar di Pondok Pesantren Ribath Nurul Falah.">
+  <title>Muhammad Rizieq | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#080909; --panel:#111312; --panel2:#171815; --gold:#d9b66c;
+      --gold2:#f3d99a; --muted:#b7b3a8; --line:rgba(217,182,108,.25);
+      --white:#f7f3e9; --max:1120px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--white); background:var(--bg);
+      font-family:Inter,Arial,sans-serif; line-height:1.75; overflow-x:hidden;
+      background-image:linear-gradient(rgba(5,7,6,.88),rgba(5,7,6,.96)),url("assets/masjid-cinematic.webp");
+      background-size:cover; background-position:center top; background-repeat:no-repeat;
+      background-attachment:scroll;
+    }
+    a { color:inherit; text-decoration:none; }
+    img { max-width:100%; }
+    .wrap { width:min(var(--max),calc(100% - 40px)); margin:auto; }
+    .gold { color:var(--gold2); }
+    .eyebrow { color:var(--gold); letter-spacing:.22em; text-transform:uppercase; font-size:.72rem; font-weight:800; }
+    .section { padding:88px 0; }
+    .section-head { max-width:760px; margin:0 auto 38px; text-align:center; }
+    .section-head h2 { margin:8px 0 12px; font:700 clamp(1.8rem,4vw,2.8rem)/1.2 "Playfair Display",serif; color:var(--gold2); }
+    .section-head p { margin:0; color:var(--muted); }
+    .ornament { width:86px; height:1px; margin:18px auto; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .topbar { position:relative; z-index:5; border-bottom:1px solid var(--line); background:rgba(5,6,6,.88); }
+    .nav { min-height:70px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand { color:var(--gold2); font:700 1rem Cinzel,serif; letter-spacing:.09em; white-space:nowrap; }
+    .navlinks { display:flex; flex-wrap:wrap; gap:17px; justify-content:flex-end; }
+    .navlinks a { color:#d4d0c5; font-size:.78rem; font-weight:700; }
+    .navlinks a:hover { color:var(--gold2); }
+    .hero { min-height:650px; display:grid; align-items:center; padding:70px 0 80px; position:relative; }
+    .hero:before { content:""; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 45%,rgba(184,139,57,.12),transparent 58%); }
+    .hero-inner { position:relative; text-align:center; max-width:850px; margin:auto; }
+    .profile-frame { width:158px; height:158px; margin:0 auto 24px; padding:5px; border:1px solid var(--gold); border-radius:50%; background:linear-gradient(145deg,#f3d99a,#755322,#e4c47e); }
+    .profile-frame img { display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; border:3px solid #090a09; }
+    .hero h1 { margin:0; font:800 clamp(2.2rem,7vw,4.8rem)/1.08 "Cinzel",serif; letter-spacing:.035em; color:var(--gold2); text-shadow:0 2px 24px rgba(217,182,108,.19); }
+    .hero h2 { margin:17px 0 10px; color:#f2e8d1; font-size:clamp(1rem,2.5vw,1.35rem); font-weight:600; }
+    .hero p { max-width:680px; margin:0 auto; color:var(--muted); }
+    .hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:28px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:11px 19px; border:1px solid var(--gold); border-radius:3px; color:var(--gold2); font-weight:800; font-size:.83rem; }
+    .btn.primary { background:linear-gradient(135deg,#e6c77f,#a87c37); color:#17130b; }
+    .btn:hover { background:rgba(217,182,108,.12); }
+    .btn.primary:hover { background:#f0d797; }
+    .panel { background:linear-gradient(145deg,rgba(23,25,22,.96),rgba(12,14,13,.96)); border:1px solid var(--line); padding:28px; border-radius:8px; }
+    .about-grid,.two-col { display:grid; grid-template-columns:1.1fr .9fr; gap:22px; align-items:stretch; }
+    .about-grid p,.panel p { color:var(--muted); margin:0 0 14px; }
+    .facts { display:grid; gap:12px; }
+    .fact { padding:15px 17px; background:rgba(217,182,108,.055); border-left:2px solid var(--gold); }
+    .fact small { display:block; color:var(--gold); font-size:.7rem; text-transform:uppercase; letter-spacing:.13em; font-weight:800; }
+    .fact strong { display:block; margin-top:3px; font-size:.95rem; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .info-card { background:rgba(17,19,18,.94); border:1px solid var(--line); padding:24px; border-radius:7px; }
+    .info-card .number { color:var(--gold); font:700 1.7rem Cinzel,serif; }
+    .info-card h3 { margin:8px 0; color:var(--gold2); font:700 1.1rem "Playfair Display",serif; }
+    .info-card p { margin:0; color:var(--muted); font-size:.92rem; }
+    .timeline { max-width:850px; margin:auto; display:grid; gap:16px; }
+    .timeline-item { padding:21px 24px; background:rgba(17,19,18,.92); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:5px; }
+    .timeline-item h3 { margin:0 0 6px; color:var(--gold2); font:700 1.15rem "Playfair Display",serif; }
+    .timeline-item p { margin:0; color:var(--muted); }
+    .quote { max-width:850px; margin:auto; text-align:center; padding:42px 28px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .quote blockquote { margin:0; color:var(--gold2); font:700 clamp(1.35rem,3.5vw,2.1rem)/1.5 "Playfair Display",serif; }
+    .quote p { color:var(--muted); margin:13px 0 0; }
+    .gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .gallery a { display:block; overflow:hidden; border:1px solid var(--line); border-radius:6px; background:#111; cursor:zoom-in; }
+    .gallery img { display:block; width:100%; height:230px; object-fit:cover; transform:none; transition:none; animation:none; filter:none; }
+    .gallery a:hover img,.gallery a:active img { transform:none; filter:none; }
+    .gallery-caption { padding:10px 12px; color:#e8d6ad; font-size:.8rem; font-weight:700; }
+    .music-area { text-align:center; padding:36px 0 10px; }
+    .music { display:inline-flex; align-items:center; gap:10px; padding:12px 19px; border:1px solid var(--gold); border-radius:4px; background:#12130f; color:var(--gold2); font:800 .8rem Inter,sans-serif; letter-spacing:.06em; cursor:pointer; transform:none; transition:none; animation:none; box-shadow:none; touch-action:manipulation; }
+    .music:hover,.music:active,.music.playing { transform:none; transition:none; box-shadow:none; }
+    .music .dot { width:8px; height:8px; border-radius:50%; background:var(--gold); display:inline-block; animation:none; box-shadow:none; }
+    .music-note { margin:10px 0 0; color:var(--muted); font-size:.76rem; }
+    .contact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .contact-card { padding:20px; text-align:center; background:rgba(17,19,18,.95); border:1px solid var(--line); border-radius:6px; }
+    .contact-card span { display:block; color:var(--gold); font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .contact-card strong { display:block; margin-top:6px; overflow-wrap:anywhere; }
+    footer { padding:26px 0; border-top:1px solid var(--line); text-align:center; color:#9c988d; font-size:.78rem; }
+    .lightbox { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.94); }
+    .lightbox.open { display:flex; }
+    .lightbox img { display:block; max-width:94vw; max-height:84vh; width:auto; height:auto; object-fit:contain; border:1px solid var(--gold); transform:none!important; transition:none!important; animation:none!important; }
+    .lightbox-close { position:absolute; top:15px; right:18px; border:1px solid var(--gold); background:#111; color:var(--gold2); width:42px; height:42px; font-size:1.4rem; cursor:pointer; }
+    @media (max-width:760px) {
+      .nav { align-items:flex-start; flex-direction:column; padding:15px 0; }
+      .navlinks { justify-content:flex-start; gap:10px 15px; }
+      .hero { min-height:580px; padding:58px 0; }
+      .about-grid,.two-col { grid-template-columns:1fr; }
+      .cards { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:repeat(2,1fr); gap:10px; }
+      .gallery img { height:155px; }
+      .contact-grid { grid-template-columns:1fr; }
+      .section { padding:65px 0; }
+      .panel { padding:22px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#beranda">MR · PORTFOLIO</a>
+      <nav class="navlinks" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a><a href="#pendidikan">Pendidikan</a><a href="#pengabdian">Pengabdian</a>
+        <a href="#pondok">Pondok</a><a href="#kampus">Kampus</a><a href="#keahlian">Keahlian</a><a href="#kontak">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap hero-inner">
+        <div class="profile-frame"><img src="assets/profil-muhammad-rizieq.png" alt="Foto profil Muhammad Rizieq"></div>
+        <div class="eyebrow">Mahasiswa · Pengajar · Pembelajar</div>
+        <h1>Muhammad Rizieq</h1>
+        <h2>Mahasiswa S1 Hukum Syariah &amp; Pengajar</h2>
+        <p>Terus belajar, bertumbuh, dan mengabdikan diri untuk memberikan manfaat melalui pendidikan, dakwah, serta pengembangan ilmu pengetahuan.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#tentang">Jelajahi Profil</a>
+          <a class="btn" href="#kontak">Hubungi Saya</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">01 · Personal Profile</div><h2>Tentang Saya</h2><div class="ornament"></div><p>Mengenal perjalanan, latar belakang, dan semangat untuk terus bertumbuh.</p></div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>Saya merupakan mahasiswa S1 Hukum Syariah di Universitas Prabu Siliwangi sekaligus pengajar di Pondok Pesantren Ribath Nurul Falah. Saya berupaya mengembangkan diri melalui pendidikan, pengalaman mengajar, dan kegiatan yang memberikan manfaat bagi lingkungan sekitar.</p>
+            <p>Bagi saya, proses menuntut ilmu tidak berhenti di ruang kelas. Ilmu perlu dipelajari dengan sungguh-sungguh, diamalkan dalam kehidupan, dan dibagikan dengan cara yang baik. Karena itu, saya berusaha menghubungkan nilai-nilai keislaman dengan wawasan akademik serta perkembangan zaman.</p>
+            <p>Ketertarikan saya meliputi dunia pendidikan, dakwah, pengembangan diri, kajian keislaman, dan pemanfaatan platform digital sebagai sarana berbagi informasi yang positif.</p>
+          </div>
+          <div class="facts">
+            <div class="fact"><small>Nama</small><strong>Muhammad Rizieq</strong></div>
+            <div class="fact"><small>Status</small><strong>Mahasiswa &amp; Pengajar</strong></div>
+            <div class="fact"><small>Bidang Studi</small><strong>S1 Hukum Syariah</strong></div>
+            <div class="fact"><small>Perguruan Tinggi</small><strong>Universitas Prabu Siliwangi</strong></div>
+            <div class="fact"><small>Tempat Pengabdian</small><strong>Pondok Pesantren Ribath Nurul Falah</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pendidikan">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">02 · Academic Journey</div><h2>Pendidikan</h2><div class="ornament"></div><p>Menjadikan pendidikan sebagai jalan untuk memperluas wawasan dan membangun tanggung jawab.</p></div>
+        <div class="timeline">
+          <article class="timeline-item"><h3>Universitas Prabu Siliwangi</h3><p>Program S1 Hukum Syariah. Mempelajari dasar-dasar keilmuan hukum syariah serta memperluas pemahaman mengenai hubungan antara prinsip hukum, nilai keislaman, dan kehidupan bermasyarakat.</p></article>
+          <article class="timeline-item"><h3>Pondok Pesantren Ribath Nurul Falah</h3><p>Lingkungan pembelajaran dan pengembangan diri melalui kajian keislaman, pembiasaan ibadah, pembinaan adab, serta interaksi dalam kehidupan pesantren.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pengabdian">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">03 · Dedication</div><h2>Pengabdian &amp; Pengalaman Mengajar</h2><div class="ornament"></div><p>Berbagi ilmu merupakan bagian dari proses belajar dan bentuk tanggung jawab sosial.</p></div>
+        <div class="two-col">
+          <div class="panel"><h3 class="gold">Pengajar di lingkungan pesantren</h3><p>Terlibat dalam kegiatan pembelajaran dan pendampingan santri. Dalam prosesnya, saya berusaha menyampaikan materi secara bertahap, memperhatikan kemampuan peserta didik, serta membangun suasana belajar yang tertib dan menyenangkan.</p><p>Pengalaman mengajar menjadi ruang untuk melatih kesabaran, komunikasi, tanggung jawab, dan kemampuan menyampaikan ilmu dengan bahasa yang mudah dipahami.</p></div>
+          <div class="panel"><h3 class="gold">Ruang lingkup pembelajaran</h3><p>Kegiatan pembelajaran yang berkaitan dengan Al-Qur’an dan dasar-dasar keislaman, sesuai materi serta kebutuhan pembelajaran.</p><p>Di antaranya pengenalan Iqra, tahsin, tahfiz, tajwid dasar, fikih dasar, akidah, pembinaan adab, dan pendampingan belajar santri.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pondok">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">04 · Islamic Learning Environment</div><h2>Pondok Pesantren Ribath Nurul Falah</h2><div class="ornament"></div><p>Ruang belajar, pembinaan, dan pengabdian dalam suasana kehidupan pesantren.</p></div>
+        <div class="panel">
+          <p>Pondok Pesantren Ribath Nurul Falah berada di Kampung Cipetir, Desa Tugujaya, Kecamatan Cigombong, Kabupaten Bogor, Jawa Barat. Lingkungan pesantren menjadi bagian dari perjalanan pembelajaran dan pengabdian, dengan kegiatan yang berhubungan dengan pendidikan agama, pembinaan adab, serta kehidupan santri.</p>
+          <p>Dokumentasi berikut menampilkan suasana lingkungan dan kegiatan di pondok. Foto-foto ini disajikan sebagai galeri tersendiri agar dokumentasi pesantren mudah dilihat dan tidak tercampur dengan dokumentasi kampus.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeri-pondok">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">05 · Pesantren Gallery</div><h2>Galeri Pondok</h2><div class="ornament"></div><p>Dokumentasi suasana dan lingkungan Pondok Pesantren Ribath Nurul Falah.</p></div>
+        <div class="gallery">
+          <a href="assets/pondok-suasana-senja.jpg" data-caption="Suasana senja di pondok"><img src="assets/pondok-suasana-senja.jpg" alt="Suasana senja di pondok" loading="lazy"><div class="gallery-caption">Suasana Senja</div></a>
+          <a href="assets/pondok-area.jpg" data-caption="Area lingkungan pondok"><img src="assets/pondok-area.jpg" alt="Area lingkungan pondok" loading="lazy"><div class="gallery-caption">Area Pondok</div></a>
+          <a href="assets/pondok-malam.jpg" data-caption="Suasana pondok pada malam hari"><img src="assets/pondok-malam.jpg" alt="Suasana pondok malam hari" loading="lazy"><div class="gallery-caption">Suasana Malam</div></a>
+          <a href="assets/pondok-pembelajaran-1.jpg" data-caption="Dokumentasi kegiatan pembelajaran"><img src="assets/pondok-pembelajaran-1.jpg" alt="Kegiatan pembelajaran di pondok" loading="lazy"><div class="gallery-caption">Kegiatan Pembelajaran</div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kampus">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">06 · Campus Life</div><h2>Universitas Prabu Siliwangi</h2><div class="ornament"></div><p>Perjalanan akademik, pengalaman, dan kebersamaan di lingkungan kampus.</p></div>
+        <div class="panel">
+          <p>Universitas Prabu Siliwangi merupakan tempat saya menempuh pendidikan tinggi pada program S1 Hukum Syariah. Perjalanan perkuliahan menjadi kesempatan untuk memperdalam pengetahuan, membangun pola pikir kritis, memperluas relasi, dan belajar bertanggung jawab terhadap proses akademik.</p>
+          <p>Galeri kampus dipisahkan dari galeri pondok untuk menjaga dokumentasi setiap lingkungan tetap tertata dan mudah dijelajahi.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeri-kampus">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">07 · Campus Gallery</div><h2>Galeri Kampus</h2><div class="ornament"></div><p>Potret kegiatan, lingkungan, dan kebersamaan dalam perjalanan perkuliahan.</p></div>
+        <div class="gallery">
+          <a href="assets/kampus-kebersamaan-1.jpg" data-caption="Kebersamaan di lingkungan kampus"><img src="assets/kampus-kebersamaan-1.jpg" alt="Kebersamaan kampus" loading="lazy"><div class="gallery-caption">Kebersamaan</div></a>
+          <a href="assets/kampus-kebersamaan-2.jpg" data-caption="Dokumentasi kebersamaan kampus"><img src="assets/kampus-kebersamaan-2.jpg" alt="Dokumentasi kebersamaan kampus" loading="lazy"><div class="gallery-caption">Momen Bersama</div></a>
+          <a href="assets/kampus-lingkungan.jpg" data-caption="Lingkungan kampus"><img src="assets/kampus-lingkungan.jpg" alt="Lingkungan kampus" loading="lazy"><div class="gallery-caption">Lingkungan Kampus</div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="keahlian">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">08 · Skills &amp; Interests</div><h2>Bidang yang Dipelajari</h2><div class="ornament"></div><p>Ruang lingkup kemampuan dan minat yang terus dikembangkan melalui proses belajar.</p></div>
+        <div class="cards">
+          <article class="info-card"><div class="number">01</div><h3>Pendidikan Al-Qur’an</h3><p>Pembelajaran Iqra, tahsin, tahfiz, dan pengenalan kaidah tajwid dasar.</p></article>
+          <article class="info-card"><div class="number">02</div><h3>Dasar Keislaman</h3><p>Pembelajaran fikih dasar, akidah, adab, dan penguatan pemahaman keislaman.</p></article>
+          <article class="info-card"><div class="number">03</div><h3>Komunikasi &amp; Mengajar</h3><p>Menyampaikan materi, mendampingi proses belajar, dan membangun komunikasi yang baik.</p></article>
+          <article class="info-card"><div class="number">04</div><h3>Pengembangan Diri</h3><p>Membangun kedisiplinan, tanggung jawab, konsistensi, dan kemauan untuk terus belajar.</p></article>
+          <article class="info-card"><div class="number">05</div><h3>Dakwah &amp; Literasi</h3><p>Ketertarikan pada penyebaran pesan positif dan pemanfaatan media digital secara bijak.</p></article>
+          <article class="info-card"><div class="number">06</div><h3>Hukum Syariah</h3><p>Mengembangkan wawasan akademik mengenai hukum syariah melalui proses perkuliahan.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prinsip">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">09 · Personal Values</div><h2>Nilai yang Dipegang</h2><div class="ornament"></div><p>Prinsip yang menjadi pengingat dalam belajar, bekerja, dan berinteraksi.</p></div>
+        <div class="cards">
+          <article class="info-card"><h3>Keikhlasan</h3><p>Berusaha meluruskan niat dalam menuntut ilmu dan memberikan manfaat.</p></article>
+          <article class="info-card"><h3>Adab</h3><p>Menempatkan akhlak dan penghormatan sebagai bagian penting dari ilmu.</p></article>
+          <article class="info-card"><h3>Istiqamah</h3><p>Menjaga semangat untuk terus belajar dan memperbaiki diri secara bertahap.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visi">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">10 · Vision</div><h2>Visi &amp; Arah Pengembangan</h2><div class="ornament"></div></div>
+        <div class="panel">
+          <h3 class="gold">Visi</h3>
+          <p>Menjadi pribadi yang berilmu, berintegritas, dan mampu memberikan kontribusi positif bagi masyarakat melalui pendidikan, dakwah, serta pengembangan ilmu pengetahuan.</p>
+          <h3 class="gold">Arah Pengembangan</h3>
+          <p>Terus memperdalam ilmu, meningkatkan kualitas pembelajaran, memperluas wawasan akademik, menjaga adab, serta memanfaatkan teknologi dan media digital untuk menyampaikan hal-hal yang bermanfaat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kutipan">
+      <div class="wrap">
+        <div class="quote"><div class="eyebrow">11 · Personal Motto</div><div class="ornament"></div><blockquote>“Ilmu adalah amanah, dan mengabdi adalah perjalanan yang bermakna.”</blockquote><p>Terus belajar, bertumbuh, dan memberikan manfaat.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="musik">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">12 · Ambience</div><h2>Musik Latar</h2><div class="ornament"></div><p>Musik hanya diputar ketika tombol ditekan. Tidak ada autoplay dan tidak ada animasi tombol yang bergerak.</p></div>
+        <div class="music-area">
+          <button class="music" id="musicToggle" type="button" aria-pressed="false"><span class="dot"></span><span id="musicLabel">PUTAR MUSIK</span></button>
+          <p class="music-note" id="musicStatus" aria-live="polite">Tekan tombol untuk memutar musik latar.</p>
+          <audio id="bgMusic" src="assets/backsound-islami.mp3" preload="none" loop></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">13 · Get In Touch</div><h2>Hubungi Saya</h2><div class="ornament"></div><p>Terbuka untuk komunikasi, silaturahmi, dan kolaborasi yang positif.</p></div>
+        <div class="contact-grid">
+          <a class="contact-card" href="https://www.instagram.com/riz.one/" target="_blank" rel="noopener"><span>Instagram</span><strong>@riz.one</strong></a>
+          <div class="contact-card"><span>Media Sosial</span><strong>@RIBATHMEDIA</strong></div>
+          <div class="contact-card"><span>Email</span><strong>Belum dicantumkan</strong></div>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:18px">Untuk menjaga privasi, nomor WhatsApp pribadi tidak ditampilkan secara terbuka pada halaman ini.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> Muhammad Rizieq · Personal Portfolio. Dibuat dengan semangat belajar dan berbagi manfaat.</div></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tampilan foto">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup foto">×</button>
+    <img id="lightboxImage" src="" alt="">
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Pemutar musik: tanpa autoplay, tanpa animasi, dan status tidak menghilang sendiri.
+    const audio = document.getElementById('bgMusic');
+    const musicButton = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+    const musicStatus = document.getElementById('musicStatus');
+
+    musicButton.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+          musicButton.classList.add('playing');
+          musicButton.setAttribute('aria-pressed', 'true');
+          musicLabel.textContent = 'JEDA MUSIK';
+          musicStatus.textContent = 'Musik sedang diputar. Tekan tombol untuk menjeda.';
+        } catch (error) {
+          musicStatus.textContent = 'File musik belum tersedia atau tidak dapat diputar. Periksa assets/backsound-islami.mp3.';
+          musicLabel.textContent = 'COBA PUTAR LAGI';
+        }
+      } else {
+        audio.pause();
+        musicButton.classList.remove('playing');
+        musicButton.setAttribute('aria-pressed', 'false');
+        musicLabel.textContent = 'PUTAR MUSIK';
+        musicStatus.textContent = 'Musik dijeda.';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      musicButton.classList.remove('playing');
+      musicButton.setAttribute('aria-pressed', 'false');
+      musicLabel.textContent = 'PUTAR MUSIK';
+      musicStatus.textContent = 'Musik selesai diputar.';
+    });
+
+    // Lightbox foto: gambar diam, tidak di-zoom dengan animasi atau transform.
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const closeLightbox = () => {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+    };
+
+    document.querySelectorAll('.gallery a').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const image = link.querySelector('img');
+        lightboxImage.src = link.href;
+        lightboxImage.alt = image ? image.alt : 'Foto dokumentasi';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
