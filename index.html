@@ -79,6 +79,128 @@ html, body {
 }
 /* ===== AKHIR FIX GERAKAN ===== */
 
+
+/* ===== DEKORASI GERAKAN BARU: LEMBUT DAN TIDAK MENGGESER LAYOUT ===== */
+.lantern {
+  position: fixed !important;
+  top: 0 !important;
+  animation: lanternRise var(--duration, 38s) linear var(--delay, 0s) infinite !important;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+.lantern svg { filter: drop-shadow(0 0 8px #f4c96e); }
+@keyframes lanternRise {
+  0% { transform: translate3d(0, 112vh, 0) scale(var(--scale, .8)); opacity: 0; }
+  12% { opacity: .55; }
+  86% { opacity: .55; }
+  100% { transform: translate3d(var(--drift, 0px), -150px, 0) scale(var(--scale, .8)); opacity: 0; }
+}
+
+/* Kilau halus pada judul dan subjudul/kicker. */
+.hero h1::after,
+.section-title::after {
+  display: block !important;
+  content: "" !important;
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 28%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, #fff2c780, transparent);
+  animation: titleShimmer 7.5s ease-in-out infinite !important;
+  pointer-events: none;
+}
+.kicker { position: relative; overflow: hidden; }
+.kicker::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 24%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, #fff2c76b, transparent);
+  animation: titleShimmer 8.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes titleShimmer {
+  0%, 62% { left: -45%; opacity: 0; }
+  68% { opacity: .8; }
+  88%, 100% { left: 125%; opacity: 0; }
+}
+
+/* Kunang-kunang berkelip sambil melayang; tidak memengaruhi ukuran halaman. */
+.firefly {
+  position: fixed;
+  z-index: 4;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #ffe7a0;
+  box-shadow: 0 0 6px 2px #f5d477, 0 0 15px 4px #d9a94d88;
+  opacity: 0;
+  animation: fireflyFlight var(--fly-time, 12s) ease-in-out var(--fly-delay, 0s) infinite !important;
+}
+@keyframes fireflyFlight {
+  0%, 100% { opacity: 0; transform: translate3d(0,0,0) scale(.65); }
+  18%, 35% { opacity: .85; }
+  52% { opacity: .25; }
+  72% { opacity: .95; }
+  85% { opacity: .4; transform: translate3d(var(--fly-x, 35px),var(--fly-y, -50px),0) scale(1.15); }
+}
+
+/* Tombol musik berupa piringan hitam; hanya berputar saat musik ON. */
+.music {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  border-radius: 32px !important;
+  padding: 8px 14px 8px 9px !important;
+  transition: box-shadow .35s ease !important;
+}
+.music .dot { display: none !important; }
+.music .record {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #d7b66f;
+  background: repeating-radial-gradient(circle, #17130d 0 2px, #4c391d 2.5px 3px, #17130d 3.5px 5px);
+  box-shadow: 0 0 10px #d5a64a33;
+}
+.music .record::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4d68e 0 25%, #8e682e 30% 100%);
+  border: 1px solid #e4c47c;
+}
+.music .record-hole {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #160f08;
+  z-index: 1;
+}
+.music.playing .record {
+  animation: recordSpin 3.2s linear infinite !important;
+}
+@keyframes recordSpin { to { transform: rotate(360deg); } }
+.music.playing { box-shadow: 0 0 24px #d5a64a55 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .lantern, .firefly, .hero h1::after, .section-title::after, .kicker::after,
+  .music.playing .record { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}
+
 </style></head>
 <body>
 <div class="bg-mosque"></div><div class="grain"></div><div class="topline" id="progress"></div>
@@ -96,7 +218,7 @@ html, body {
 </div></section>
 <section class="section" id="contact"><div class="wrap contact"><div class="kicker reveal">Terhubung dan berbagi</div><h2 class="section-title reveal">Hubungi Saya</h2><div class="goldline"></div><p class="reveal">Ruang komunikasi ini terbuka untuk bertukar gagasan, berdiskusi mengenai pendidikan dan kegiatan keilmuan, maupun menjajaki kolaborasi yang positif. Semoga setiap pertemuan dan percakapan dapat menjadi jalan untuk saling belajar, memperluas manfaat, dan menghadirkan kontribusi yang baik.</p><div class="reveal" style="margin-top:25px"><a class="cta" href="https://instagram.com/riz.one" target="_blank" rel="noopener">Instagram · @riz.one</a></div></div></section></main>
 <footer class="footer">BERILMU · BERAKHLAK · BERKARYA<br><br>© 2027 Muhammad Rizieq · Personal Portfolio</footer>
-<button class="music" id="musicBtn" type="button"><span class="dot"></span><span id="musicLabel">MUSIK: MATI</span></button><audio id="bgMusic" loop preload="none" src="assets/backsound-islami.mp3"></audio><button class="toTop" id="toTop" aria-label="Kembali ke atas">↑</button>
+<button class="music" id="musicBtn" type="button" aria-label="Putar atau hentikan musik"><span class="record" aria-hidden="true"><span class="record-hole"></span></span><span id="musicLabel">MUSIK: MATI</span></button><audio id="bgMusic" loop preload="none" src="assets/backsound-islami.mp3"></audio><button class="toTop" id="toTop" aria-label="Kembali ke atas">↑</button>
 <!-- Lightbox statis agar gambar tidak ikut menutup saat disentuh. -->
 <div id="photoLightbox" aria-hidden="true" style="display:none;position:fixed;inset:0;background:#000e;z-index:50;place-items:center;padding:20px;cursor:zoom-out">
   <button id="photoLightboxClose" type="button" aria-label="Tutup foto" style="position:absolute;top:16px;right:18px;background:#17120c;border:1px solid #d9ad57;color:#f6df9d;font-size:25px;width:42px;height:42px;border-radius:50%">×</button>
@@ -106,8 +228,32 @@ html, body {
 const $=s=>document.querySelector(s);const nav=$('#navlinks');$('#menuBtn').addEventListener('click',()=>nav.classList.toggle('open'));nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
 const progress=$('#progress'),topBtn=$('#toTop');addEventListener('scroll',()=>{let max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';topBtn.classList.toggle('show',scrollY>500)});topBtn.onclick=()=>scrollTo({top:0,behavior:'auto'});
 const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-// Partikel dekoratif tetap seperti desain awal.
-const count=innerWidth<600?7:14;for(let i=0;i<count;i++){const s=document.createElement('i');s.className='spark';s.style.left=(Math.random()*100)+'vw';s.style.top=(Math.random()*100)+'vh';s.style.setProperty('--d',(3+Math.random()*5)+'s');s.style.animationDelay=(-Math.random()*8)+'s';document.body.appendChild(s)}
+// Lampion tambahan: melayang perlahan ke atas dengan variasi posisi dan durasi.
+const lanternTemplate=document.querySelector('.lantern');
+const lanternTotal=innerWidth<600?13:20;
+for(let i=0;i<lanternTotal;i++){
+  const l=lanternTemplate.cloneNode(true);
+  l.style.left=(3+Math.random()*94)+'vw';
+  l.style.setProperty('--duration',(24+Math.random()*26)+'s');
+  l.style.setProperty('--delay',(-Math.random()*48)+'s');
+  l.style.setProperty('--drift',(-35+Math.random()*70)+'px');
+  l.style.setProperty('--scale',(0.55+Math.random()*0.65).toFixed(2));
+  l.style.opacity=(0.28+Math.random()*0.42).toFixed(2);
+  document.body.appendChild(l);
+}
+// Kunang-kunang kecil yang berkelip dan terbang perlahan.
+const fireflyTotal=innerWidth<600?18:30;
+for(let i=0;i<fireflyTotal;i++){
+  const f=document.createElement('i');
+  f.className='firefly';
+  f.style.left=(Math.random()*100)+'vw';
+  f.style.top=(Math.random()*100)+'vh';
+  f.style.setProperty('--fly-time',(9+Math.random()*15)+'s');
+  f.style.setProperty('--fly-delay',(-Math.random()*20)+'s');
+  f.style.setProperty('--fly-x',(-65+Math.random()*130)+'px');
+  f.style.setProperty('--fly-y',(-90+Math.random()*180)+'px');
+  document.body.appendChild(f);
+}
 // Musik: status error menetap, tanpa timeout dan tanpa efek gerak.
 const audio=$('#bgMusic'),musicBtn=$('#musicBtn'),musicLabel=$('#musicLabel');let playing=false;
 musicBtn.addEventListener('click',async()=>{if(!playing){try{await audio.play();playing=true;musicBtn.classList.add('playing');musicLabel.textContent='MUSIK: HIDUP'}catch(e){musicLabel.textContent='FILE MP3 BELUM TERSEDIA'}}else{audio.pause();playing=false;musicBtn.classList.remove('playing');musicLabel.textContent='MUSIK: MATI'}});
